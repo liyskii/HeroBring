@@ -1,0 +1,66 @@
+<%- include('partials/header') %>
+<div class="narrow">
+  <h1>Report a game</h1>
+  <p class="muted">You are player one. The game counts for rating after your opponent confirms it. Tournament games are reported from the bracket.</p>
+  <form method="post" action="/matches" class="form" data-elo-preview>
+    <input type="hidden" name="key" value="<%= key %>">
+    <input type="hidden" name="tz" value="0" data-tz>
+    <div class="field">
+      <label for="opp">Opponent</label>
+      <select id="opp" name="opponent_id" required data-opponent>
+        <option value="">Choose a player</option>
+        <% for (const o of opponents) { %><option value="<%= o.user_id %>"<%= String(o.user_id) === String(preselect) ? ' selected' : '' %>><%= o.username %> · <%= o.current_rating %></option><% } %>
+      </select>
+    </div>
+
+    <fieldset class="field">
+      <legend>Result</legend>
+      <div class="seg">
+        <label><input type="radio" name="outcome" value="win" required> I won</label>
+        <label><input type="radio" name="outcome" value="draw"> Draw</label>
+        <label><input type="radio" name="outcome" value="loss"> I lost</label>
+      </div>
+      <p class="hint" data-preview-out>Choose an opponent to see the rating change.</p>
+    </fieldset>
+
+    <div class="field-row">
+      <div class="field">
+        <label for="mc">My crowns</label>
+        <select id="mc" name="my_crowns"><% for (let i = 0; i <= 3; i++) { %><option><%= i %></option><% } %></select>
+      </div>
+      <div class="field">
+        <label for="oc">Opponent's crowns</label>
+        <select id="oc" name="opp_crowns"><% for (let i = 0; i <= 3; i++) { %><option><%= i %></option><% } %></select>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="cm">Community <span class="faint">optional</span></label>
+      <select id="cm" name="community_id">
+        <option value="">None (casual)</option>
+        <% for (const c of comms) { %><option value="<%= c.community_id %>"><%= c.name %></option><% } %>
+      </select>
+      <p class="hint">Both players must be members.</p>
+    </div>
+
+    <div class="field">
+      <label for="dk">My deck <span class="faint">optional</span></label>
+      <select id="dk" name="deck_id">
+        <option value="">Not recorded</option>
+        <% for (const d of decks) { %><option value="<%= d.deck_id %>"><%= d.name %></option><% } %>
+      </select>
+      <p class="hint">Saves the 8 cards and your levels with the game, for card statistics. Only valid decks are listed.</p>
+    </div>
+
+    <div class="field">
+      <label for="pa">Played at <span class="faint">your local time, leave empty for now</span></label>
+      <input id="pa" type="datetime-local" name="played_at">
+    </div>
+
+    <div class="form-actions">
+      <button class="btn" type="submit">Submit for confirmation</button>
+      <a href="/">Cancel</a>
+    </div>
+  </form>
+</div>
+<%- include('partials/footer') %>

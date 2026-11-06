@@ -1,0 +1,32 @@
+<%# list of games. locals: rows, showContext (bool), focus (user id, optional) %>
+<% if (!rows.length) { %>
+  <p class="empty">No games yet.</p>
+<% } else { %>
+<div class="scroll">
+<table class="t results">
+  <thead><tr><th class="date">Date</th><th class="right">Player</th><th class="score">Score</th><th>Player</th><th class="num">Rating</th><% if (locals.showContext !== false) { %><th>Event</th><% } %></tr></thead>
+  <tbody>
+  <% for (const m of rows) { const w1 = m.winner_position === 1, w2 = m.winner_position === 2; %>
+    <tr>
+      <td class="date muted"><a class="quiet" href="/matches/<%= m.match_id %>"><%= h.shortDate(m.played_at) %></a></td>
+      <td class="right <%= w1 ? 'won' : '' %>"><a href="/players/<%= encodeURIComponent(m.p1_name) %>"><%= m.p1_name %></a></td>
+      <td class="score num"><a class="quiet" href="/matches/<%= m.match_id %>"><%= m.p1_crowns %>–<%= m.p2_crowns %></a></td>
+      <td class="<%= w2 ? 'won' : '' %>"><a href="/players/<%= encodeURIComponent(m.p2_name) %>"><%= m.p2_name %></a></td>
+      <td class="num nowrap">
+        <% if (m.status === 'confirmed' && m.p1_delta !== null) { %>
+          <span class="<%= h.deltaClass(m.p1_delta) %>"><%= h.delta(m.p1_delta) %></span> <span class="faint">/</span> <span class="<%= h.deltaClass(m.p2_delta) %>"><%= h.delta(m.p2_delta) %></span>
+        <% } else { %><span class="muted"><%= m.status %></span><% } %>
+      </td>
+      <% if (locals.showContext !== false) { %>
+      <td class="muted ctx">
+        <% if (m.tournament_id) { %><a class="quiet" href="/tournaments/<%= m.tournament_id %>"><%= m.tournament_name %></a> · R<%= m.round_number %> G<%= m.game_no %>
+        <% } else if (m.community_slug) { %><a class="quiet" href="/c/<%= m.community_slug %>"><%= m.community_name %></a>
+        <% } else { %>Casual<% } %>
+      </td>
+      <% } %>
+    </tr>
+  <% } %>
+  </tbody>
+</table>
+</div>
+<% } %>

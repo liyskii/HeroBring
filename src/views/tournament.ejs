@@ -1,0 +1,123 @@
+<%- include('partials/header') %>
+<% const R = t.rounds.length; %>
+<p class="crumbs muted small"><a class="quiet" href="/c/<%= t.community_slug %>"><%= t.community_name %></a> · <a class="quiet" href="/tournaments">Tournaments</a></p>
+<div class="page-head">
+  <div>
+    <h1><%= t.name %></h1>
+    <p class="muted">
+      <span class="status st-<%= t.status %>"><%= h.STATUS[t.status] %></span> ·
+      <%= h.FORMAT[t.format] %><%= t.format === 'swiss' ? ', ' + t.swiss_rounds + ' rounds' : '' %> · best of <%= t.best_of %>
+      <% if (t.level_cap) { %> · levels capped at <%= t.level_cap %><% } %>
+      <% if (t.deck_lock) { %> · deck lock<% } %>
+    </p>
+  </div>
+  <% if (organizer && t.status === 'registration') { %>
+    <div class="actions">
+      <form method="post" action="/tournaments/<%= t.tournament_id %>/start" data-confirm="Seed <%= t.participants.length %> players by rating and generate the bracket? Registration will close."><button class="btn">Start tournament</button></form>
+      <form method="post" action="/tournaments/<%= t.tournament_id %>/cancel" data-confirm="Cancel this tournament?"><button class="btn ghost">Cancel</button></form>
+    </div>
+  <% } %>
+</div>
+
+<dl class="facts">
+  <div><dt>Starts</dt><dd><%= h.dateTime(t.starts_at) %></dd></div>
+  <% if (t.status === 'registration') { %><div><dt>Registration closes</dt><dd><%= h.dateTime(t.registration_deadline) %></dd></div><% } %>
+  <% if (t.ended_at) { %><div><dt>Finished</dt><dd><%= h.dateTime(t.ended_at) %></dd></div><% } %>
+  <div><dt>Venue</dt><dd><%= t.venue_name ? t.venue_name + ', ' + t.venue_city : 'Not set' %></dd></div>
+  <div><dt>Players</dt><dd><%= t.participants.length %> / <%= t.max_players %></dd></div>
+  <div><dt>Organizer</dt><dd><a href="/players/<%= encodeURIComponent(t.creator) %>"><%= t.creator %></a></dd></div>
+</dl>
+<% if (t.description) { %><p class="desc"><%= t.description %></p><% } %>
+
+<% if (t.status === 'registration') { %>
+<section class="narrow">
+  <% if (!me) { %>
+    <p><a href="/login?next=/tournaments/<%= t.tournament_id %>">Sign in</a> to register.</p>
+  <% } else if (entry) { %>
+    <p>You are registered.<% if (lockedDeck.length) { %> Locked deck: <span class="muted"><%= lockedDeck.map(c => c.name).join(', ') %></span>.<% } %></p>
+    <form method="post" action="/tournaments/<%= t.tournament_id %>/withdraw"><button class="btn ghost small">Withdraw</button></form>
+  <% } else { %>
+    <form method="post" action="/tournaments/<%= t.tournament_id %>/register" class="inline-form">
+      <% if (t.deck_lock) { %>
+        <% if (!decks.length) { %><p>This tournament locks decks. <a href="/decks/new">Build a valid deck</a> first.</p><% } else { %>
+        <label>Deck <select name="deck_id" required><% for (const d of decks) { %><option value="<%= d.deck_id %>"><%= d.name %></option><% } %></select></label>
+        <% } %>
+      <% } %>
+      <button class="btn">Register</button>
+    </form>
+  <% } %>
+</section>
+<% } %>
+
+<% if (t.format === 'single_elimination' && t.series.length) { %>
+  <div class="sec-head"><h2>Bracket</h2></div>
+  <div class="bracket" style="--rounds:<%= R %>">
+    <% for (const r of t.rounds) { %>
+      <div class="round">
+        <div class="round-name"><%= h.roundName(r.round_number, R, t.format) %></div>
+        <div class="round-body">
+          <% for (const s of t.series.filter(x => x.round_number === r.round_number)) { %><%- include('partials/series-box', { s, t }) %><% } %>
+        </div>
+      </div>
+    <% } %>
+  </div>
+<% } %>
+
+<% if (t.standings && t.standings.length && t.status !== 'registration') { %>
+  <div class="sec-head"><h2>Standings</h2></div>
+  <div class="scroll">
+  <table class="t">
+    <thead><tr><th class="num rank">#</th><th>Player</th><th class="num">Seed</th><th class="num">Points</th><th class="num">Series W–L</th><th class="num">Games</th><% if (t.format === 'swiss') { %><th class="num" title="Sum of opponents' points">Buchholz</th><% } %></tr></thead>
+    <tbody>
+    <% t.standings.forEach((r, i) => { %>
+      <tr>
+        <td class="num rank muted"><%= r.final_place || i + 1 %></td>
+        <td><a href="/players/<%= encodeURIComponent(r.username) %>"><%= r.username %></a><% if (r.byes > 0) { %> <span class="faint small">bye</span><% } %></td>
+        <td class="num muted"><%= r.seed %></td>
+        <td class="num strong"><%= r.series_won %></td>
+        <td class="num"><%= r.series_won %>–<%= r.series_lost %></td>
+        <td class="num muted"><%= r.games_won %>–<%= r.games_lost %></td>
+        <% if (t.format === 'swiss') { %><td class="num muted"><%= r.buchholz %></td><% } %>
+      </tr>
+    <% }) %>
+    </tbody>
+  </table>
+  </div>
+
+  <% for (const r of t.rounds) { %>
+    <div class="sec-head"><h2>Round <%= r.round_number %></h2><span class="muted small"><%= r.status.replace('_', ' ') %></span></div>
+    <div class="pairings">
+      <% for (const s of t.series.filter(x => x.round_number === r.round_number)) { %><%- include('partials/series-box', { s, t }) %><% } %>
+    </div>
+  <% } %>
+<% } %>
+
+<% if (t.format === 'single_elimination' && t.status === 'completed') { %>
+  <div class="sec-head"><h2>Final placings</h2></div>
+  <ol class="placings">
+    <% for (const p of t.participants.filter(p => p.final_place)) { %>
+      <li><span class="place num"><%= h.ordinal(p.final_place) %></span> <a href="/players/<%= encodeURIComponent(p.username) %>"><%= p.username %></a> <span class="faint small">seed <%= p.seed %></span></li>
+    <% } %>
+  </ol>
+<% } %>
+
+<% if (t.status === 'registration' || t.status === 'cancelled') { %>
+  <div class="sec-head"><h2>Registered players</h2></div>
+  <% if (!t.participants.length) { %><p class="empty">Nobody yet.</p><% } else { %>
+  <table class="t compact narrow-t">
+    <thead><tr><th class="num rank">#</th><th>Player</th><th class="num">Rating</th></tr></thead>
+    <tbody>
+    <% t.participants.forEach((p, i) => { %>
+      <tr><td class="num rank muted"><%= i + 1 %></td><td><a href="/players/<%= encodeURIComponent(p.username) %>"><%= p.username %></a></td><td class="num"><%= p.current_rating %></td></tr>
+    <% }) %>
+    </tbody>
+  </table>
+  <p class="muted small">Seeds are set from the rating at the moment the organizer starts the tournament.</p>
+  <% } %>
+<% } %>
+
+<% if (games.length) { %>
+  <div class="sec-head"><h2>Games</h2></div>
+  <%- include('partials/results', { rows: games, showContext: false }) %>
+<% } %>
+<%- include('partials/footer') %>

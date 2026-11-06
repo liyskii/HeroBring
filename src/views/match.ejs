@@ -1,0 +1,87 @@
+<%- include('partials/header') %>
+<% const w1 = m.winner_position === 1, w2 = m.winner_position === 2; const isPlayer = me && [m.p1_id, m.p2_id].includes(me.user_id); %>
+<p class="crumbs muted small">
+  <% if (m.tournament_id) { %><a class="quiet" href="/tournaments/<%= m.tournament_id %>"><%= m.tournament_name %></a> · <a class="quiet" href="/series/<%= m.series_id %>">Round <%= m.round_number %>, game <%= m.game_no %></a>
+  <% } else if (m.community_slug) { %><a class="quiet" href="/c/<%= m.community_slug %>"><%= m.community_name %></a> · casual game
+  <% } else { %>Casual game<% } %>
+  · <%= h.dateTime(m.played_at) %> · <%= m.source === 'api' ? 'imported from the game API' : 'reported manually' %>
+</p>
+
+<div class="scoreline">
+  <div class="side <%= w1 ? 'won' : '' %>">
+    <a href="/players/<%= encodeURIComponent(m.p1_name) %>"><%= m.p1_name %></a>
+    <% if (m.p1_delta !== null) { %><div class="small num"><%= m.p1_after - m.p1_delta %> → <%= m.p1_after %> <span class="<%= h.deltaClass(m.p1_delta) %>"><%= h.delta(m.p1_delta) %></span></div><% } %>
+  </div>
+  <div class="crowns num"><%= m.p1_crowns %><span class="faint">–</span><%= m.p2_crowns %></div>
+  <div class="side right <%= w2 ? 'won' : '' %>">
+    <a href="/players/<%= encodeURIComponent(m.p2_name) %>"><%= m.p2_name %></a>
+    <% if (m.p2_delta !== null) { %><div class="small num"><%= m.p2_after - m.p2_delta %> → <%= m.p2_after %> <span class="<%= h.deltaClass(m.p2_delta) %>"><%= h.delta(m.p2_delta) %></span></div><% } %>
+  </div>
+</div>
+<p class="center muted"><%= m.winner_position ? (w1 ? m.p1_name : m.p2_name) + ' won' : 'Draw' %> · status: <strong><%= m.status %></strong></p>
+
+<% if (m.status === 'disputed') { %><p class="flash error">Disputed: <%= m.dispute_reason %></p><% } %>
+<% if (m.status === 'voided') { %><p class="flash">Voided: <%= m.void_reason %>. Any rating change was reversed.</p><% } %>
+
+<% if (me && (m.status === 'pending' || m.status === 'disputed')) { %>
+<section class="narrow actions-box">
+  <% if (m.status === 'pending' && isPlayer && m.reported_by !== me.user_id) { %>
+    <p>Your opponent reported this result. Is it correct?</p>
+    <div class="row-gap">
+      <form method="post" action="/matches/<%= m.match_id %>/confirm"><button class="btn">Confirm result</button></form>
+    </div>
+    <details class="disclose">
+      <summary>Something is wrong</summary>
+      <form method="post" action="/matches/<%= m.match_id %>/dispute" class="form">
+        <div class="field"><label for="r">What happened?</label><input id="r" name="reason" maxlength="255" required></div>
+        <button class="btn ghost">Dispute</button>
+      </form>
+    </details>
+  <% } else if (m.status === 'pending' && m.reported_by === me.user_id) { %>
+    <p class="muted">Waiting for your opponent to confirm.</p>
+    <form method="post" action="/matches/<%= m.match_id %>/void" class="inline-form">
+      <input type="hidden" name="reason" value="Withdrawn by the reporter">
+      <button class="btn ghost small">Withdraw report</button>
+    </form>
+  <% } %>
+  <% if (canResolve) { %>
+    <p><strong>Organizer:</strong> confirm the reported result or void the game.</p>
+    <div class="row-gap">
+      <form method="post" action="/matches/<%= m.match_id %>/confirm"><button class="btn">Confirm as reported</button></form>
+      <form method="post" action="/matches/<%= m.match_id %>/void" class="inline-form">
+        <input name="reason" placeholder="Reason" required maxlength="255">
+        <button class="btn ghost">Void</button>
+      </form>
+    </div>
+  <% } %>
+</section>
+<% } %>
+
+<% if (m.status === 'confirmed' && canResolve && !m.tournament_id) { %>
+<details class="disclose narrow">
+  <summary>Void this game</summary>
+  <form method="post" action="/matches/<%= m.match_id %>/void" class="form">
+    <p class="hint">Voiding appends reversal entries to both players' rating history. Nothing is deleted.</p>
+    <div class="field"><label for="vr">Reason</label><input id="vr" name="reason" required maxlength="255"></div>
+    <button class="btn ghost">Void game</button>
+  </form>
+</details>
+<% } %>
+
+<% if (m.cards.length) { %>
+<div class="sec-head"><h2>Decks</h2></div>
+<div class="decks2">
+  <% for (const [pid, name] of [[m.p1_id, m.p1_name], [m.p2_id, m.p2_name]]) { const cs = m.cards.filter((c) => c.user_id === pid); %>
+    <div>
+      <h3><%= name %></h3>
+      <% if (!cs.length) { %><p class="empty">Not recorded.</p><% } else { const costs = cs.filter(c => c.resource_cost !== null); %>
+        <ol class="deck-list">
+          <% for (const c of cs) { %><li><span class="cost num"><%= c.resource_cost ?? '?' %></span> <%= c.name %> <span class="faint small">lvl <%= c.level_at_match %><%= c.version_no > 1 ? ' · v' + c.version_no : '' %></span></li><% } %>
+        </ol>
+        <p class="muted small">Average elixir <%= (costs.reduce((s, c) => s + c.resource_cost, 0) / costs.length).toFixed(1) %></p>
+      <% } %>
+    </div>
+  <% } %>
+</div>
+<% } %>
+<%- include('partials/footer') %>

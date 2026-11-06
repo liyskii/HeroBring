@@ -1,0 +1,56 @@
+<%- include('partials/header') %>
+<div class="page-head">
+  <h1>Rating list<% if (community) { %> <span class="muted">· <%= community.name %></span><% } %></h1>
+  <form class="filters" method="get" action="/leaderboard">
+    <label>Community
+      <select name="community" data-autosubmit>
+        <option value="">Everyone</option>
+        <% for (const c of comms) { %><option value="<%= c.slug %>"<%= community && community.slug === c.slug ? ' selected' : '' %>><%= c.name %></option><% } %>
+      </select>
+    </label>
+    <% if (!community) { %>
+    <label>City
+      <select name="city" data-autosubmit>
+        <option value="">Any</option>
+        <% for (const c of cities) { %><option<%= city === c.city ? ' selected' : '' %>><%= c.city %></option><% } %>
+      </select>
+    </label>
+    <% } %>
+    <noscript><button class="btn ghost small">Apply</button></noscript>
+  </form>
+</div>
+<p class="muted small">Elo rating from confirmed games. <span class="prov">?</span> marks a provisional rating (fewer than 10 games). “30 days” is the change over the last 30 days.</p>
+
+<% if (!rows.length) { %><p class="empty">No rated players here yet.</p><% } else { %>
+<div class="scroll">
+<table class="t">
+  <thead>
+    <tr>
+      <th class="num rank">#</th><th>Player</th><th class="num">Rating</th><th class="num">30 days</th><th class="num">Peak</th>
+      <th class="num">Games</th><th class="num">W</th><th class="num">D</th><th class="num">L</th><th class="num">Score</th>
+      <% if (community) { %><th class="num">Here</th><% } %>
+      <th class="hide-s">Last game</th>
+    </tr>
+  </thead>
+  <tbody>
+  <% for (const r of rows) { %>
+    <tr<% if (me && me.user_id === r.user_id) { %> class="self"<% } %>>
+      <td class="num rank muted"><%= r.rank_no %></td>
+      <td><a href="/players/<%= encodeURIComponent(r.username) %>"><%= r.username %></a><% if (r.city) { %> <span class="faint small hide-s"><%= r.city %></span><% } %></td>
+      <td class="num strong"><%= r.current_rating %><% if (r.provisional) { %><span class="prov">?</span><% } %></td>
+      <td class="num <%= h.deltaClass(r.delta30) %>"><%= r.delta30 ? h.delta(r.delta30) : '' %></td>
+      <td class="num muted"><%= r.peak_rating %></td>
+      <td class="num"><%= r.games %></td>
+      <td class="num muted"><%= r.wins %></td>
+      <td class="num muted"><%= r.draws %></td>
+      <td class="num muted"><%= r.losses %></td>
+      <td class="num"><%= h.pct(r.score_rate) %></td>
+      <% if (community) { %><td class="num muted"><%= r.community_games %></td><% } %>
+      <td class="muted hide-s"><%= h.ago(r.last_played) %></td>
+    </tr>
+  <% } %>
+  </tbody>
+</table>
+</div>
+<% } %>
+<%- include('partials/footer') %>

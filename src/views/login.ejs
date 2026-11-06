@@ -1,0 +1,13 @@
+<%- include('partials/header') %>
+<div class="auth">
+  <h1>Sign in</h1>
+  <% if (locals.error) { %><p class="flash error" role="alert"><%= error %></p><% } %>
+  <form method="post" action="/login" class="form">
+    <input type="hidden" name="next" value="<%= next %>">
+    <div class="field"><label for="l">Username or email</label><input id="l" name="login" autocomplete="username" required value="<%= form.login || '' %>" autofocus></div>
+    <div class="field"><label for="p">Password</label><input id="p" type="password" name="password" autocomplete="current-password" required></div>
+    <div class="form-actions"><button class="btn">Sign in</button></div>
+  </form>
+  <p class="muted">No account? <a href="/register">Create one</a>.</p>
+</div>
+<%- include('partials/footer') %>

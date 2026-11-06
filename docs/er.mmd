@@ -1,0 +1,98 @@
+erDiagram
+    Rarities ||--o{ Cards : classifies
+    Cards ||--|{ CardVersions : "has versions"
+    BalancePatches ||--|{ CardVersions : publishes
+    Users ||--o{ BalancePatches : "admin publishes"
+
+    Users ||--o{ Sessions : "signed in"
+    Users ||--o{ PlayerCards : owns
+    Cards ||--o{ PlayerCards : "owned as"
+    Users ||--o{ Decks : builds
+    Decks ||--|{ DeckCards : contains
+    Cards ||--o{ DeckCards : "used in"
+
+    Users ||--o{ ApiSyncRuns : "synced for"
+    ApiSyncRuns |o--o{ PlayerCards : "last synced"
+    ApiSyncRuns |o--o{ Matches : imports
+    GameModes |o--o{ Matches : mode
+
+    Users ||--o{ Communities : creates
+    Communities ||--|{ CommunityMembers : has
+    Users ||--o{ CommunityMembers : joins
+    Communities |o--o{ Venues : uses
+
+    Communities ||--o{ Tournaments : hosts
+    Venues |o--o{ Tournaments : "held at"
+    BalancePatches |o--o{ Tournaments : "patch in force"
+    Tournaments ||--o{ TournamentParticipants : registers
+    Users ||--o{ TournamentParticipants : enters
+    TournamentParticipants ||--o{ TournamentDeckCards : "locked deck"
+    Cards ||--o{ TournamentDeckCards : "in locked deck"
+    Tournaments ||--o{ TournamentRounds : "has rounds"
+    TournamentRounds ||--o{ TournamentSeries : pairs
+    TournamentParticipants |o--o{ TournamentSeries : "plays / wins"
+    TournamentSeries |o--o{ TournamentSeries : "winner advances to"
+
+    TournamentSeries |o--o{ Matches : "games of"
+    Communities |o--o{ Matches : "casual in"
+    Venues |o--o{ Matches : "played at"
+    Matches ||--|{ MatchPlayers : "two sides"
+    Users ||--o{ MatchPlayers : plays
+    MatchPlayers ||--o{ MatchCards : "deck snapshot"
+    CardVersions ||--o{ MatchCards : "version played"
+    MatchPlayers ||--o{ RatingEvents : "rated by"
+    Users ||--o{ RatingEvents : "rating ledger"
+    RatingEvents |o--o| RatingEvents : reverses
+
+    Users {
+        int user_id PK
+        varchar username UK
+        varchar email UK
+        varchar game_tag UK
+        smallint current_rating "= 1000 + SUM(RatingEvents.delta)"
+    }
+    Matches {
+        int match_id PK
+        char submission_key UK
+        char external_battle_key UK
+        int series_id FK
+        tinyint game_no
+        tinyint winner_position "1, 2 or NULL = draw"
+        enum status "pending confirmed disputed voided"
+    }
+    MatchPlayers {
+        int match_id PK
+        tinyint position PK
+        int user_id UK
+        tinyint crowns
+    }
+    RatingEvents {
+        int rating_event_id PK
+        enum kind "match reversal adjustment"
+        int match_id FK
+        smallint rating_before
+        smallint rating_after
+        smallint delta "generated"
+        decimal expected_score
+        tinyint k_factor
+        int reverses_event_id FK
+    }
+    TournamentSeries {
+        int series_id PK
+        int tournament_id FK
+        tinyint round_number
+        smallint bracket_pos
+        int player1_id FK
+        int player2_id FK
+        int winner_id FK
+        int next_series_id FK
+        tinyint next_slot
+    }
+    Tournaments {
+        int tournament_id PK
+        enum format "single_elimination round_robin swiss"
+        tinyint best_of
+        boolean deck_lock
+        tinyint level_cap
+        enum status
+    }

@@ -1,0 +1,15 @@
+<%- include('partials/header') %>
+<div class="auth">
+  <h1>Create account</h1>
+  <% if (locals.error) { %><p class="flash error" role="alert"><%= error %></p><% } %>
+  <form method="post" action="/register" class="form">
+    <div class="field"><label for="u">Username</label><input id="u" name="username" required minlength="3" maxlength="32" pattern="[A-Za-z0-9_.\-]{3,32}" autocomplete="username" value="<%= form.username || '' %>"><p class="hint">Shown on the rating list. Letters, digits, _ . -</p></div>
+    <div class="field"><label for="e">Email</label><input id="e" type="email" name="email" required autocomplete="email" value="<%= form.email || '' %>"></div>
+    <div class="field"><label for="p">Password</label><input id="p" type="password" name="password" required minlength="8" autocomplete="new-password"><p class="hint">At least 8 characters.</p></div>
+    <div class="field"><label for="t">Clash Royale player tag <span class="faint">optional</span></label><input id="t" name="game_tag" placeholder="#2PP8QL" value="<%= form.game_tag || '' %>"><p class="hint">Lets an admin import your card levels and battles from the game.</p></div>
+    <div class="field"><label for="c">City <span class="faint">optional</span></label><input id="c" name="city" value="<%= form.city || '' %>"></div>
+    <div class="form-actions"><button class="btn">Create account</button></div>
+  </form>
+  <p class="muted">Already registered? <a href="/login">Sign in</a>.</p>
+</div>
+<%- include('partials/footer') %>

@@ -1,0 +1,42 @@
+<%- include('partials/header') %>
+<div class="page-head"><h1>Confirmations</h1></div>
+
+<section>
+  <div class="sec-head"><h2>Waiting for you</h2></div>
+  <% if (!incoming.length) { %><p class="empty">Nothing to confirm.</p><% } %>
+  <% for (const m of incoming) { const iAm1 = m.p1_id === me.user_id; %>
+    <div class="confirm-row">
+      <div>
+        <strong><%= iAm1 ? m.p2_name : m.p1_name %></strong> reported
+        <strong><%= m.winner_position === null ? 'a draw' : ((m.winner_position === 1) === iAm1 ? 'a win for you' : 'a loss for you') %></strong>,
+        <span class="num"><%= iAm1 ? m.p1_crowns : m.p2_crowns %>–<%= iAm1 ? m.p2_crowns : m.p1_crowns %></span> crowns
+        <div class="muted small"><%= h.dateTime(m.played_at) %><% if (m.tournament_name) { %> · <%= m.tournament_name %>, round <%= m.round_number %><% } else if (m.community_name) { %> · <%= m.community_name %><% } %></div>
+      </div>
+      <div class="row-gap">
+        <form method="post" action="/matches/<%= m.match_id %>/confirm"><button class="btn small">Confirm</button></form>
+        <a class="btn ghost small" href="/matches/<%= m.match_id %>">Dispute…</a>
+      </div>
+    </div>
+  <% } %>
+</section>
+
+<section>
+  <div class="sec-head"><h2>Your reports, not yet confirmed</h2></div>
+  <% if (!outgoing.length) { %><p class="empty">None.</p><% } else { %>
+  <%- include('partials/results', { rows: outgoing, showContext: true }) %>
+  <% } %>
+</section>
+
+<% if (disputes.length) { %>
+<section>
+  <div class="sec-head"><h2>Disputes you can resolve</h2></div>
+  <% for (const m of disputes) { %>
+    <div class="confirm-row">
+      <div><a href="/matches/<%= m.match_id %>"><%= m.p1_name %> <span class="num"><%= m.p1_crowns %>–<%= m.p2_crowns %></span> <%= m.p2_name %></a>
+        <div class="muted small">“<%= m.dispute_reason %>” · <%= h.dateTime(m.played_at) %></div></div>
+      <a class="btn ghost small" href="/matches/<%= m.match_id %>">Resolve</a>
+    </div>
+  <% } %>
+</section>
+<% } %>
+<%- include('partials/footer') %>

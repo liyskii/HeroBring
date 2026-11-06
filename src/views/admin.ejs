@@ -1,0 +1,46 @@
+<%- include('partials/header') %>
+<div class="page-head"><h1>Admin</h1></div>
+
+<dl class="facts">
+  <div><dt>Users</dt><dd><%= counts.users %></dd></div>
+  <div><dt>Games</dt><dd><%= counts.matches %> <span class="muted small">(<%= counts.confirmed %> confirmed)</span></dd></div>
+  <div><dt>Rating events</dt><dd><%= counts.events %></dd></div>
+  <div><dt>Tournaments</dt><dd><%= counts.tournaments %></dd></div>
+  <div><dt>Cards</dt><dd><%= counts.cards %></dd></div>
+</dl>
+
+<div class="sec-head"><h2>Integrity checks</h2></div>
+<table class="t narrow-t">
+  <tbody>
+    <tr><td><code>v_rating_consistency</code><div class="muted small">Users.current_rating = 1000 + sum of the ledger</div></td><td class="right <%= consistency.length ? 'neg' : 'pos' %>"><%= consistency.length ? consistency.length + ' mismatches' : 'OK' %></td></tr>
+    <tr><td><code>v_rating_chain_breaks</code><div class="muted small">each rating event starts where the previous ended</div></td><td class="right <%= chain.length ? 'neg' : 'pos' %>"><%= chain.length ? chain.length + ' breaks' : 'OK' %></td></tr>
+  </tbody>
+</table>
+
+<div class="sec-head"><h2>Clash Royale API</h2></div>
+<% if (!apiConfigured) { %>
+  <p class="muted">Set <code>CR_API_TOKEN</code> in <code>.env</code> to enable imports. The key from developer.clashroyale.com is bound to your public IP.</p>
+<% } %>
+<div class="row-gap wrap-gap">
+  <form method="post" action="/admin/sync/cards"><button class="btn ghost small"<%= apiConfigured ? '' : ' disabled' %>>Import card list</button></form>
+  <form method="post" action="/admin/sync/player" class="inline-form">
+    <select name="user_id"><% for (const u of tagged) { %><option value="<%= u.user_id %>"><%= u.username %> <%= u.game_tag %></option><% } %></select>
+    <button class="btn ghost small"<%= apiConfigured ? '' : ' disabled' %>>Import levels</button>
+    <button class="btn ghost small" formaction="/admin/sync/battlelog"<%= apiConfigured ? '' : ' disabled' %>>Import battles</button>
+  </form>
+</div>
+
+<div class="sec-head"><h2>Recent API calls</h2></div>
+<% if (!runs.length) { %><p class="empty">No API calls yet.</p><% } else { %>
+<table class="t">
+  <thead><tr><th class="num">#</th><th>Type</th><th>Target</th><th>Status</th><th class="num">HTTP</th><th class="num">Imported</th><th>Started</th><th>Error</th></tr></thead>
+  <tbody>
+  <% for (const r of runs) { %>
+    <tr><td class="num muted"><%= r.sync_id %></td><td><%= r.sync_type %></td><td><%= r.target || '' %></td>
+      <td class="<%= r.status === 'failed' ? 'neg' : '' %>"><%= r.status %></td><td class="num"><%= r.http_status || '' %></td>
+      <td class="num"><%= r.items_imported %>/<%= r.items_seen %></td><td class="muted"><%= h.dateTime(r.started_at) %></td><td class="muted small"><%= r.error_message || '' %></td></tr>
+  <% } %>
+  </tbody>
+</table>
+<% } %>
+<%- include('partials/footer') %>

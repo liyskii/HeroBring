@@ -1,0 +1,76 @@
+<%- include('partials/header') %>
+<% const active = membership && membership.status === 'active'; %>
+<div class="page-head">
+  <div>
+    <h1><%= c.name %></h1>
+    <p class="muted"><%= c.city || '' %><%= c.city ? ' · ' : '' %><%= c.visibility === 'public' ? 'Open to everyone' : 'Invite only' %> · <%= ladder.length %> members<% if (active) { %> · you are <%= membership.member_role === 'member' ? 'a member' : 'the ' + membership.member_role %><% } %></p>
+  </div>
+  <div class="actions">
+    <% if (canManage) { %><a class="btn small" href="/tournaments/new?community=<%= c.slug %>">New tournament</a><% } %>
+    <% if (me && !active && c.visibility === 'public') { %><form method="post" action="/c/<%= c.slug %>/join"><button class="btn small">Join</button></form><% } %>
+    <% if (active && membership.member_role !== 'owner') { %><form method="post" action="/c/<%= c.slug %>/leave" data-confirm="Leave <%= c.name %>?"><button class="btn ghost small">Leave</button></form><% } %>
+  </div>
+</div>
+<% if (c.description) { %><p class="desc"><%= c.description %></p><% } %>
+
+<div class="cols">
+  <section class="main-col">
+    <div class="sec-head"><h2>Ladder</h2><a href="/leaderboard?community=<%= c.slug %>">Full table</a></div>
+    <table class="t">
+      <thead><tr><th class="num rank">#</th><th>Player</th><th class="num">Rating</th><th class="num hide-s">Games here</th><th class="num hide-s">Gained here</th></tr></thead>
+      <tbody>
+      <% for (const r of ladder) { %>
+        <tr<% if (me && me.user_id === r.user_id) { %> class="self"<% } %>>
+          <td class="num rank muted"><%= r.rank_no %></td>
+          <td><a href="/players/<%= encodeURIComponent(r.username) %>"><%= r.username %></a><% if (r.member_role !== 'member') { %> <span class="faint small"><%= r.member_role %></span><% } %></td>
+          <td class="num strong"><%= r.current_rating %><% if (r.provisional) { %><span class="prov">?</span><% } %></td>
+          <td class="num hide-s muted"><%= r.community_games %></td>
+          <td class="num hide-s <%= h.deltaClass(r.rating_gained_here) %>"><%= r.community_games ? h.delta(r.rating_gained_here) : '' %></td>
+        </tr>
+      <% } %>
+      </tbody>
+    </table>
+
+    <div class="sec-head"><h2>Latest games</h2></div>
+    <%- include('partials/results', { rows: recent, showContext: true }) %>
+  </section>
+
+  <aside class="side-col">
+    <div class="sec-head"><h2>Tournaments</h2></div>
+    <% if (!ts.length) { %><p class="empty">None yet.</p><% } %>
+    <ul class="plain">
+    <% for (const t of ts) { %>
+      <li class="item">
+        <a class="strong" href="/tournaments/<%= t.tournament_id %>"><%= t.name %></a>
+        <div class="muted small"><span class="status st-<%= t.status %>"><%= h.STATUS[t.status] %></span> · <%= h.date(t.starts_at) %><% if (t.champion) { %> · won by <%= t.champion %><% } %></div>
+      </li>
+    <% } %>
+    </ul>
+
+    <div class="sec-head"><h2>Venues</h2></div>
+    <ul class="plain">
+      <% for (const v of venues) { %><li class="item"><%= v.name %> <span class="muted small"><%= v.city %></span></li><% } %>
+    </ul>
+
+    <% if (canManage) { %>
+      <details class="disclose">
+        <summary>Add or promote a member</summary>
+        <form method="post" action="/c/<%= c.slug %>/members" class="form">
+          <div class="field"><label for="u">Username</label><input id="u" name="username" required></div>
+          <div class="field"><label for="r">Role</label><select id="r" name="role"><option value="member">Member</option><option value="organizer">Organizer</option></select></div>
+          <button class="btn ghost small">Save</button>
+        </form>
+      </details>
+      <details class="disclose">
+        <summary>Add a venue</summary>
+        <form method="post" action="/c/<%= c.slug %>/venues" class="form">
+          <div class="field"><label for="vn">Name</label><input id="vn" name="name" required></div>
+          <div class="field"><label for="va">Address</label><input id="va" name="address"></div>
+          <div class="field"><label for="vc">City</label><input id="vc" name="city" value="<%= c.city || '' %>" required></div>
+          <button class="btn ghost small">Add venue</button>
+        </form>
+      </details>
+    <% } %>
+  </aside>
+</div>
+<%- include('partials/footer') %>

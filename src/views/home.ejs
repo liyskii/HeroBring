@@ -1,0 +1,74 @@
+<%- include('partials/header') %>
+<div class="lede">
+  <h1>Ratings and brackets for Clash Royale played in person.</h1>
+  <p class="muted">Meet up, play on your phones, report the result. Your opponent confirms it, the Elo rating updates, the bracket moves on.</p>
+</div>
+
+<div class="cols">
+  <section class="main-col">
+    <div class="sec-head"><h2>Rating list</h2><a href="/leaderboard">Full list</a></div>
+    <% if (!top.length) { %><p class="empty">Nobody is rated yet. Report the first game.</p><% } else { %>
+    <table class="t">
+      <thead><tr><th class="num rank">#</th><th>Player</th><th class="num">Rating</th><th class="num hide-s">30 days</th><th class="num hide-s">Games</th><th class="num">Score</th></tr></thead>
+      <tbody>
+      <% for (const r of top) { %>
+        <tr>
+          <td class="num rank muted"><%= r.rank_no %></td>
+          <td><a href="/players/<%= encodeURIComponent(r.username) %>"><%= r.username %></a></td>
+          <td class="num strong"><%= r.current_rating %><% if (r.provisional) { %><span class="prov" title="Provisional: fewer than 10 rated games">?</span><% } %></td>
+          <td class="num hide-s <%= h.deltaClass(r.delta30) %>"><%= r.delta30 ? h.delta(r.delta30) : '' %></td>
+          <td class="num hide-s muted"><%= r.games %></td>
+          <td class="num muted"><%= h.pct(r.score_rate) %></td>
+        </tr>
+      <% } %>
+      </tbody>
+    </table>
+    <% } %>
+
+    <div class="sec-head"><h2>Latest results</h2><a href="/matches">All results</a></div>
+    <%- include('partials/results', { rows: recent, showContext: true }) %>
+  </section>
+
+  <aside class="side-col">
+    <div class="sec-head"><h2>Running now</h2></div>
+    <% if (!live.length) { %><p class="empty">No tournament is running.</p><% } %>
+    <ul class="plain">
+    <% for (const t of live) { %>
+      <li class="item">
+        <a class="strong" href="/tournaments/<%= t.tournament_id %>"><%= t.name %></a>
+        <div class="muted small"><%= h.FORMAT[t.format] %> · Bo<%= t.best_of %> · <%= t.players %> players · <%= t.community_name %></div>
+      </li>
+    <% } %>
+    </ul>
+
+    <div class="sec-head"><h2>Registration open</h2></div>
+    <% if (!open.length) { %><p class="empty">Nothing open.</p><% } %>
+    <ul class="plain">
+    <% for (const t of open) { %>
+      <li class="item">
+        <a class="strong" href="/tournaments/<%= t.tournament_id %>"><%= t.name %></a>
+        <div class="muted small"><%= h.dateTime(t.starts_at) %></div>
+        <div class="muted small"><%= t.players %>/<%= t.max_players %> registered · <%= t.venue_name || t.community_name %></div>
+      </li>
+    <% } %>
+    </ul>
+
+    <div class="sec-head"><h2>Communities</h2><a href="/communities">All</a></div>
+    <ul class="plain">
+    <% for (const c of comms) { %>
+      <li class="item row-between">
+        <a href="/c/<%= c.slug %>"><%= c.name %></a>
+        <span class="muted small"><%= c.members %> members</span>
+      </li>
+    <% } %>
+    </ul>
+
+    <% if (!me) { %>
+    <div class="note">
+      <p><strong>How it works.</strong> Join a community, play a friendly battle, and report it. The result counts only after your opponent confirms. Organizers run brackets; seeding follows the rating.</p>
+      <p><a href="/register">Create an account</a></p>
+    </div>
+    <% } %>
+  </aside>
+</div>
+<%- include('partials/footer') %>

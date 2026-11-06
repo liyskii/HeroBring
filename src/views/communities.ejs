@@ -1,0 +1,24 @@
+<%- include('partials/header') %>
+<div class="page-head">
+  <h1>Communities</h1>
+  <% if (me) { %><a class="btn ghost small" href="/communities/new">New community</a><% } %>
+</div>
+<p class="muted">A community is a group of friends who meet to play: a club, a dorm, a cafe crew. It has its own ladder, venues and tournaments.</p>
+<div class="scroll">
+<table class="t">
+  <thead><tr><th>Community</th><th class="hide-s">City</th><th class="num">Members</th><th class="num">Tournaments</th><th class="hide-s">Last game</th><th></th></tr></thead>
+  <tbody>
+  <% for (const c of rows) { %>
+    <tr>
+      <td><a class="strong" href="/c/<%= c.slug %>"><%= c.name %></a><% if (c.description) { %><div class="muted small clamp"><%= c.description %></div><% } %></td>
+      <td class="hide-s muted"><%= c.city || '' %></td>
+      <td class="num"><%= c.members %></td>
+      <td class="num muted"><%= c.tournaments %></td>
+      <td class="hide-s muted"><%= h.ago(c.last_game) %></td>
+      <td class="right small muted"><%= mine.has(c.community_id) ? 'Member' : (c.visibility === 'invite_only' ? 'Invite only' : '') %></td>
+    </tr>
+  <% } %>
+  </tbody>
+</table>
+</div>
+<%- include('partials/footer') %>

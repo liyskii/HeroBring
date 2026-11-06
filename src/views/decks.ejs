@@ -1,0 +1,21 @@
+<%- include('partials/header') %>
+<div class="page-head">
+  <h1>My decks</h1>
+  <a class="btn small" href="/decks/new">New deck</a>
+</div>
+<% if (!rows.length) { %><p class="empty">No decks yet. <a href="/collection">Add your cards</a> first, then build a deck.</p><% } else { %>
+<table class="t">
+  <thead><tr><th>Deck</th><th>Status</th><th class="num">Cards</th><th class="num">Avg elixir</th></tr></thead>
+  <tbody>
+  <% for (const d of rows) { %>
+    <tr>
+      <td><a class="strong" href="/decks/<%= d.deck_id %>"><%= d.name %></a><div class="muted small clamp"><%= d.card_names || '' %></div></td>
+      <td><span class="status <%= d.status === 'valid' ? 'st-completed' : 'st-registration' %>"><%= d.status === 'valid' ? 'Valid, locked' : 'Draft' %></span></td>
+      <td class="num"><%= d.cards %>/8</td>
+      <td class="num"><%= d.avg_elixir ?? '' %></td>
+    </tr>
+  <% } %>
+  </tbody>
+</table>
+<% } %>
+<%- include('partials/footer') %>

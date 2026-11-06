@@ -1,0 +1,29 @@
+<%- include('partials/header') %>
+<div class="page-head"><h1>Head to head</h1></div>
+<form class="filters" method="get" action="/h2h">
+  <label>Player
+    <select name="a" required><option value="">Choose</option>
+      <% for (const u of list) { %><option<%= a === u.username ? ' selected' : '' %>><%= u.username %></option><% } %>
+    </select>
+  </label>
+  <label>Opponent
+    <select name="b" required><option value="">Choose</option>
+      <% for (const u of list) { %><option<%= b === u.username ? ' selected' : '' %>><%= u.username %></option><% } %>
+    </select>
+  </label>
+  <button class="btn ghost small">Compare</button>
+</form>
+
+<% if (result) { const total = Number(result.aWins) + Number(result.bWins) + Number(result.draws); %>
+  <div class="h2h">
+    <div><a class="strong" href="/players/<%= encodeURIComponent(result.a.username) %>"><%= result.a.username %></a><div class="muted num"><%= result.a.current_rating %></div></div>
+    <div class="h2h-score num"><%= result.aWins %> <span class="faint">–</span> <%= result.bWins %><div class="muted small"><%= result.draws %> drawn · <%= total %> games</div></div>
+    <div class="right"><a class="strong" href="/players/<%= encodeURIComponent(result.b.username) %>"><%= result.b.username %></a><div class="muted num"><%= result.b.current_rating %></div></div>
+  </div>
+  <% if (total) { %><div class="bar-split" aria-hidden="true"><span style="flex:<%= result.aWins %>"></span><span class="d" style="flex:<%= result.draws %>"></span><span class="b" style="flex:<%= result.bWins %>"></span></div><% } %>
+  <div class="sec-head"><h2>Games</h2></div>
+  <%- include('partials/results', { rows: result.list, showContext: true }) %>
+<% } else if (a && b) { %>
+  <p class="empty">Choose two different players.</p>
+<% } %>
+<%- include('partials/footer') %>

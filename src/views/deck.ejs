@@ -1,0 +1,30 @@
+<%- include('partials/header') %>
+<% const chosen = new Set(deck.cards.map(c => c.card_id)); %>
+<div class="page-head">
+  <h1><%= deck.deck_id ? deck.name : 'New deck' %></h1>
+  <% if (deck.deck_id) { %><form method="post" action="/decks/<%= deck.deck_id %>/delete" data-confirm="Delete this deck?"><button class="btn ghost small">Delete</button></form><% } %>
+</div>
+<p class="muted">Pick exactly 8 cards you own, at most one champion. “Save as valid” checks the rules in the database and locks the deck; saving again turns it back into a draft.</p>
+<form method="post" action="/decks" class="form wide" data-deck>
+  <% if (deck.deck_id) { %><input type="hidden" name="deck_id" value="<%= deck.deck_id %>"><% } %>
+  <div class="deck-bar">
+    <div class="field"><label for="dn">Name</label><input id="dn" name="name" required maxlength="64" value="<%= deck.name %>"></div>
+    <div class="deck-meter"><span data-count><%= chosen.size %></span>/8 cards · avg elixir <span data-avg>–</span></div>
+    <div class="row-gap">
+      <button class="btn ghost" name="lock" value="0">Save draft</button>
+      <button class="btn" name="lock" value="1">Save as valid</button>
+    </div>
+  </div>
+  <% if (!owned.length) { %><p class="empty">Your collection is empty. <a href="/collection">Add cards</a>.</p><% } %>
+  <div class="card-grid">
+    <% for (const c of owned) { %>
+      <label class="card-pick r-<%= c.rarity %>">
+        <input type="checkbox" name="cards" value="<%= c.card_id %>" data-cost="<%= c.resource_cost ?? '' %>" data-champion="<%= c.rarity === 'champion' ? 1 : 0 %>"<%= chosen.has(c.card_id) ? ' checked' : '' %>>
+        <span class="cost num"><%= c.resource_cost ?? '?' %></span>
+        <span class="nm"><%= c.name %></span>
+        <span class="lv faint">lvl <%= c.level %></span>
+      </label>
+    <% } %>
+  </div>
+</form>
+<%- include('partials/footer') %>

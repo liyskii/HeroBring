@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><%= title ? title + ' · HeroBring' : 'HeroBring — ratings and brackets for offline Clash Royale' %></title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="/static/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%2316181d'/%3E%3Cpath d='M4 4v8M12 4v8M4 8h8' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E">
+<script src="/static/app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <div class="wrap bar">
+    <a class="mark" href="/">HeroBring</a>
+    <nav class="primary" aria-label="Main">
+      <% const nav = [['/leaderboard','Ratings'],['/tournaments','Tournaments'],['/matches','Results'],['/communities','Communities'],['/cards','Cards'],['/analytics','Analytics']]; %>
+      <% for (const [href, label] of nav) { %>
+        <a href="<%= href %>"<% if (path === href || path.startsWith(href + '/')) { %> aria-current="page"<% } %>><%= label %></a>
+      <% } %>
+    </nav>
+    <div class="me">
+      <% if (me) { %>
+        <% if (inboxCount) { %><a class="inbox" href="/inbox"><%= inboxCount %> to confirm</a><% } %>
+        <a class="btn small" href="/matches/new">Report game</a>
+        <details class="menu">
+          <summary><%= me.username %> <span class="num muted"><%= me.current_rating %></span></summary>
+          <div class="menu-body">
+            <a href="/players/<%= encodeURIComponent(me.username) %>">Profile</a>
+            <a href="/inbox">Confirmations</a>
+            <a href="/collection">Collection</a>
+            <a href="/decks">Decks</a>
+            <% if (me.role === 'admin') { %><a href="/admin">Admin</a><% } %>
+            <form method="post" action="/logout"><button class="linklike" type="submit">Sign out</button></form>
+          </div>
+        </details>
+      <% } else { %>
+        <a href="/login?next=<%= encodeURIComponent(path) %>">Sign in</a>
+        <a class="btn small" href="/register">Create account</a>
+      <% } %>
+    </div>
+  </div>
+</header>
+<main id="main" class="wrap">
+<% if (flash) { %><p class="flash <%= flash.type %>" role="status"><%= flash.text %></p><% } %>

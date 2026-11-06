@@ -1,0 +1,14 @@
+<%- include('partials/header') %>
+<div class="page-head">
+  <h1>Results</h1>
+  <nav class="tabs" aria-label="Filter">
+    <a href="/matches"<% if (!mine) { %> aria-current="page"<% } %>>All games</a>
+    <% if (me) { %><a href="/matches?mine=1"<% if (mine) { %> aria-current="page"<% } %>>My games</a><% } %>
+  </nav>
+</div>
+<%- include('partials/results', { rows, showContext: true }) %>
+<nav class="pager">
+  <% if (pageNo > 1) { %><a href="?<%= mine ? 'mine=1&' : '' %>page=<%= pageNo - 1 %>">Newer</a><% } %>
+  <% if (more) { %><a href="?<%= mine ? 'mine=1&' : '' %>page=<%= pageNo + 1 %>">Older</a><% } %>
+</nav>
+<%- include('partials/footer') %>

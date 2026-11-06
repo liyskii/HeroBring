@@ -1,0 +1,25 @@
+<%- include('partials/header') %>
+<div class="page-head">
+  <h1>Tournaments</h1>
+  <% if (me) { %><a class="btn ghost small" href="/tournaments/new">New tournament</a><% } %>
+</div>
+<% if (!rows.length) { %><p class="empty">No tournaments yet.</p><% } else { %>
+<div class="scroll">
+<table class="t">
+  <thead><tr><th>Tournament</th><th>Status</th><th class="hide-s">Format</th><th class="num">Players</th><th>Date</th><th class="hide-s">Winner</th></tr></thead>
+  <tbody>
+  <% for (const t of rows) { %>
+    <tr>
+      <td><a class="strong" href="/tournaments/<%= t.tournament_id %>"><%= t.name %></a><div class="muted small"><%= t.community_name %><%= t.venue_name ? ' · ' + t.venue_name : '' %></div></td>
+      <td><span class="status st-<%= t.status %>"><%= h.STATUS[t.status] %></span></td>
+      <td class="hide-s muted"><%= h.FORMAT[t.format] %>, Bo<%= t.best_of %></td>
+      <td class="num"><%= t.players %><span class="faint">/<%= t.max_players %></span></td>
+      <td class="muted nowrap"><%= h.date(t.starts_at) %></td>
+      <td class="hide-s"><% if (t.champion) { %><a href="/players/<%= encodeURIComponent(t.champion) %>"><%= t.champion %></a><% } %></td>
+    </tr>
+  <% } %>
+  </tbody>
+</table>
+</div>
+<% } %>
+<%- include('partials/footer') %>

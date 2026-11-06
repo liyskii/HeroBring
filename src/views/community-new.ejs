@@ -1,0 +1,17 @@
+<%- include('partials/header') %>
+<div class="narrow">
+  <h1>New community</h1>
+  <form method="post" action="/communities" class="form">
+    <div class="field"><label for="n">Name</label><input id="n" name="name" required maxlength="64" placeholder="Dorm 5 Royale"></div>
+    <div class="field"><label for="c">City</label><input id="c" name="city" maxlength="64"></div>
+    <div class="field"><label for="d">Description</label><textarea id="d" name="description" rows="3" placeholder="When and where you meet"></textarea></div>
+    <fieldset class="field"><legend>Who can join</legend>
+      <div class="stack">
+        <label class="opt"><input type="radio" name="visibility" value="public" checked> Anyone<span class="hint">Players join with one click.</span></label>
+        <label class="opt"><input type="radio" name="visibility" value="invite_only"> Invite only<span class="hint">Owners and organizers add players by username.</span></label>
+      </div>
+    </fieldset>
+    <div class="form-actions"><button class="btn">Create community</button><a href="/communities">Cancel</a></div>
+  </form>
+</div>
+<%- include('partials/footer') %>

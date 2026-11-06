@@ -1,0 +1,26 @@
+{
+  "name": "herobring",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Offline Clash Royale tournaments and Elo ratings for friend communities (ISE 3235 Database Design project).",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "db:reset": "node scripts/db-reset.js && node scripts/seed.js",
+    "db:schema": "node scripts/db-reset.js",
+    "db:seed": "node scripts/seed.js",
+    "sync": "node scripts/sync.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "dotenv": "^16.4.5",
+    "ejs": "^3.1.10",
+    "express": "^4.21.2",
+    "mysql2": "^3.11.0"
+  }
+}

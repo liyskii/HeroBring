@@ -16,3 +16,6 @@ Thumbs.db
 # Database dumps and local logs
 database/*.dump
 *.log
+# Logs & coverage
+npm-debug.log*
+coverage/

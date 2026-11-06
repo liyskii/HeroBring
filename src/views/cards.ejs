@@ -1,0 +1,31 @@
+<%- include('partials/header') %>
+<div class="page-head">
+  <h1>Cards</h1>
+  <form class="filters" method="get" action="/cards">
+    <label>Rarity <select name="rarity" data-autosubmit><option value="">All</option>
+      <% for (const r of rarities) { %><option<%= q.rarity === r.rarity ? ' selected' : '' %>><%= r.rarity %></option><% } %></select></label>
+    <label>Type <select name="type" data-autosubmit><option value="">All</option>
+      <% for (const t of ['troop','building','spell']) { %><option<%= q.type === t ? ' selected' : '' %>><%= t %></option><% } %></select></label>
+    <noscript><button class="btn ghost small">Apply</button></noscript>
+  </form>
+</div>
+<p class="muted small">Current balance version of every active card. Win rate comes from games where the deck was recorded (minimum sample shown).</p>
+<div class="scroll">
+<table class="t">
+  <thead><tr><th class="num">Elixir</th><th>Card</th><th>Rarity</th><th class="hide-s">Type</th><th class="num">Version</th><th class="num">Played</th><th class="num">Win rate</th></tr></thead>
+  <tbody>
+  <% for (const c of rows) { %>
+    <tr>
+      <td class="num"><span class="cost"><%= c.resource_cost ?? '?' %></span></td>
+      <td><%= c.name %></td>
+      <td><span class="rarity r-<%= c.rarity %>"><%= c.rarity %></span></td>
+      <td class="hide-s muted"><%= c.card_type %></td>
+      <td class="num muted">v<%= c.version_no %></td>
+      <td class="num muted"><%= c.appearances || '' %></td>
+      <td class="num"><%= c.appearances >= 10 ? h.pct(c.win_rate) : '' %></td>
+    </tr>
+  <% } %>
+  </tbody>
+</table>
+</div>
+<%- include('partials/footer') %>

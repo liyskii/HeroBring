@@ -1,0 +1,68 @@
+<%- include('partials/header') %>
+<div class="page-head">
+  <div>
+    <h1><%= p.username %></h1>
+    <p class="muted">
+      <% if (p.game_tag) { %><span class="mono"><%= p.game_tag %></span> · <% } %>
+      <% if (p.city) { %><%= p.city %> · <% } %>
+      <% if (p.communities.length) { %><% p.communities.forEach((c, i) => { %><%= i ? ', ' : '' %><a class="quiet" href="/c/<%= c.slug %>"><%= c.name %></a><% }) %><% } else { %>No community<% } %>
+    </p>
+  </div>
+  <% if (me && me.user_id !== p.user_id) { %>
+    <div class="actions">
+      <a class="btn ghost small" href="/h2h?a=<%= encodeURIComponent(me.username) %>&b=<%= encodeURIComponent(p.username) %>">Head to head</a>
+      <a class="btn small" href="/matches/new?opponent=<%= p.user_id %>">Report a game vs <%= p.username %></a>
+    </div>
+  <% } %>
+</div>
+
+<dl class="stats">
+  <div><dt>Rating</dt><dd class="big"><%= p.current_rating %><% if (p.provisional) { %><span class="prov" title="Provisional">?</span><% } %></dd></div>
+  <div><dt>Rank</dt><dd><%= p.rank_no ? '#' + p.rank_no : '–' %></dd></div>
+  <div><dt>Peak</dt><dd><%= p.peak_rating %></dd></div>
+  <div><dt>Games</dt><dd><%= p.games %></dd></div>
+  <div><dt>W / D / L</dt><dd><%= p.wins %> / <%= p.draws %> / <%= p.losses %></dd></div>
+  <div><dt>Score</dt><dd><%= h.pct(p.score_rate) %></dd></div>
+</dl>
+
+<% if (p.history.length) { %>
+<section>
+  <div class="sec-head"><h2>Rating history</h2></div>
+  <figure class="chart-wrap"><%- h.ratingChart(p.history) %></figure>
+</section>
+<% } %>
+
+<div class="cols">
+  <section class="main-col">
+    <div class="sec-head"><h2>Recent games</h2></div>
+    <%- include('partials/results', { rows: games, showContext: true }) %>
+  </section>
+  <aside class="side-col">
+    <div class="sec-head"><h2>Opponents</h2></div>
+    <% if (!p.opponents.length) { %><p class="empty">No games yet.</p><% } else { %>
+    <table class="t compact">
+      <thead><tr><th>Opponent</th><th class="num">+</th><th class="num">=</th><th class="num">−</th></tr></thead>
+      <tbody>
+      <% for (const o of p.opponents) { %>
+        <tr>
+          <td><a href="/h2h?a=<%= encodeURIComponent(p.username) %>&b=<%= encodeURIComponent(o.username) %>"><%= o.username %></a> <span class="faint small"><%= o.current_rating %></span></td>
+          <td class="num"><%= o.wins %></td><td class="num muted"><%= o.draws %></td><td class="num"><%= o.losses %></td>
+        </tr>
+      <% } %>
+      </tbody>
+    </table>
+    <% } %>
+
+    <div class="sec-head"><h2>Tournaments</h2></div>
+    <% if (!p.tournaments.length) { %><p class="empty">None yet.</p><% } %>
+    <ul class="plain">
+    <% for (const t of p.tournaments) { %>
+      <li class="item row-between">
+        <span><a href="/tournaments/<%= t.tournament_id %>"><%= t.name %></a><br><span class="muted small"><%= h.date(t.starts_at) %></span></span>
+        <span class="small <%= t.final_place === 1 ? 'strong' : 'muted' %>"><%= t.final_place ? h.ordinal(t.final_place) + ' of ' + t.players : h.STATUS[t.status] %></span>
+      </li>
+    <% } %>
+    </ul>
+  </aside>
+</div>
+<%- include('partials/footer') %>

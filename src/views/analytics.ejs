@@ -1,0 +1,43 @@
+<%- include('partials/header') %>
+<div class="page-head"><h1>Card analytics</h1></div>
+<p class="muted">From <%= deckCount %> recorded decks in confirmed games. Win rate is split by balance version, so a card's numbers before and after a patch are not mixed. Rows with fewer than 3 appearances are hidden; small samples are noisy — read the “Played” column first.</p>
+
+<div class="cols">
+  <section class="main-col">
+    <div class="sec-head"><h2>Win rate by card version</h2></div>
+    <table class="t">
+      <thead><tr><th>Card</th><th>Patch</th><th class="num">Played</th><th class="num">Wins</th><th class="num">Win rate</th></tr></thead>
+      <tbody>
+      <% for (const r of cards) { %>
+        <tr>
+          <td><%= r.name %> <span class="faint small">v<%= r.version_no %></span></td>
+          <td class="muted"><%= r.patch %></td>
+          <td class="num"><%= r.appearances %></td>
+          <td class="num muted"><%= r.wins %></td>
+          <td class="num"><span class="wr"><span class="wr-bar" style="width:<%= Math.round(r.win_rate * 100) %>%"></span></span> <%= h.pct(r.win_rate) %></td>
+        </tr>
+      <% } %>
+      </tbody>
+    </table>
+
+    <div class="sec-head"><h2>Card pairs played together</h2></div>
+    <table class="t">
+      <thead><tr><th>Pair</th><th class="num">Played</th><th class="num">Win rate</th></tr></thead>
+      <tbody>
+      <% for (const r of pairs) { %>
+        <tr><td><%= r.card_a_name %> <span class="faint">+</span> <%= r.card_b_name %></td><td class="num"><%= r.appearances %></td><td class="num"><%= h.pct(r.win_rate) %></td></tr>
+      <% } %>
+      </tbody>
+    </table>
+  </section>
+  <aside class="side-col">
+    <div class="sec-head"><h2>Most played</h2></div>
+    <% const maxN = usage.length ? usage[0].n : 1; %>
+    <ol class="usage">
+      <% for (const u of usage) { %>
+        <li><span class="u-name"><%= u.name %></span><span class="u-bar"><span style="width:<%= Math.round(u.n / maxN * 100) %>%"></span></span><span class="num muted"><%= u.n %></span></li>
+      <% } %>
+    </ol>
+  </aside>
+</div>
+<%- include('partials/footer') %>

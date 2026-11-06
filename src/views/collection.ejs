@@ -1,0 +1,26 @@
+<%- include('partials/header') %>
+<div class="page-head">
+  <h1>My collection</h1>
+  <a class="btn ghost small" href="/decks">My decks</a>
+</div>
+<p class="muted">Tick the cards you own and set their level (as shown in the game). Levels can only go up. With a player tag, an admin can import this from the game API instead.</p>
+<form method="post" action="/collection" class="form wide">
+  <div class="scroll">
+  <table class="t compact">
+    <thead><tr><th>Own</th><th class="num">Elixir</th><th>Card</th><th>Rarity</th><th class="num">Level</th></tr></thead>
+    <tbody>
+    <% for (const c of rows) { %>
+      <tr>
+        <td><input type="checkbox" name="owned" value="<%= c.card_id %>" aria-label="Own <%= c.name %>"<%= c.owned ? ' checked' : '' %>></td>
+        <td class="num"><span class="cost"><%= c.resource_cost ?? '?' %></span></td>
+        <td><%= c.name %></td>
+        <td><span class="rarity r-<%= c.rarity %>"><%= c.rarity %></span></td>
+        <td class="num"><input class="lvl" type="number" name="level_<%= c.card_id %>" min="<%= c.level || c.display_start_level %>" max="<%= c.max_level %>" value="<%= c.level || c.display_start_level %>" aria-label="<%= c.name %> level"></td>
+      </tr>
+    <% } %>
+    </tbody>
+  </table>
+  </div>
+  <div class="form-actions sticky"><button class="btn">Save collection</button></div>
+</form>
+<%- include('partials/footer') %>

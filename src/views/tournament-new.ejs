@@ -1,0 +1,55 @@
+<%- include('partials/header') %>
+<div class="narrow">
+  <h1>New tournament</h1>
+  <% if (!comms.length) { %>
+    <p>You need to be an owner or organizer of a community to run tournaments. <a href="/communities/new">Create a community</a>.</p>
+  <% } else { %>
+  <form method="post" action="/tournaments" class="form">
+    <input type="hidden" name="tz" value="0" data-tz>
+    <div class="field">
+      <label for="c">Community</label>
+      <select id="c" name="community_id" data-community-switch>
+        <% for (const c of comms) { %><option value="<%= c.community_id %>" data-slug="<%= c.slug %>"<%= selected && selected.community_id === c.community_id ? ' selected' : '' %>><%= c.name %></option><% } %>
+      </select>
+    </div>
+    <div class="field"><label for="n">Name</label><input id="n" name="name" required maxlength="96" placeholder="Friday Cup #4"></div>
+    <div class="field"><label for="d">Description <span class="faint">optional</span></label><textarea id="d" name="description" rows="3"></textarea></div>
+
+    <fieldset class="field">
+      <legend>Format</legend>
+      <div class="stack">
+        <label class="opt"><input type="radio" name="format" value="single_elimination" checked> <strong>Single elimination</strong><span class="hint">Lose a series and you are out. Byes go to the top seeds.</span></label>
+        <label class="opt"><input type="radio" name="format" value="round_robin"> <strong>Round robin</strong><span class="hint">Everyone plays everyone. Best for 3–8 players.</span></label>
+        <label class="opt"><input type="radio" name="format" value="swiss"> <strong>Swiss</strong><span class="hint">Fixed number of rounds; players with equal scores meet, no rematches.</span></label>
+      </div>
+    </fieldset>
+
+    <div class="field-row">
+      <div class="field"><label for="bo">Series length</label>
+        <select id="bo" name="best_of"><option value="1">Best of 1</option><option value="3" selected>Best of 3</option><option value="5">Best of 5</option></select></div>
+      <div class="field"><label for="mp">Max players</label><input id="mp" type="number" name="max_players" min="2" max="128" value="16"></div>
+      <div class="field"><label for="sr">Swiss rounds</label><input id="sr" type="number" name="swiss_rounds" min="1" max="12" placeholder="auto"></div>
+    </div>
+
+    <div class="field-row">
+      <div class="field"><label for="rd">Registration closes</label><input id="rd" type="datetime-local" name="registration_deadline"></div>
+      <div class="field"><label for="sa">Starts</label><input id="sa" type="datetime-local" name="starts_at" required></div>
+    </div>
+
+    <div class="field">
+      <label for="v">Venue <span class="faint">optional</span></label>
+      <select id="v" name="venue_id"><option value="">Not set</option>
+        <% for (const v of venues) { %><option value="<%= v.venue_id %>"><%= v.name %>, <%= v.city %></option><% } %>
+      </select>
+    </div>
+
+    <div class="field-row">
+      <div class="field"><label for="lc">Level cap <span class="faint">optional</span></label><input id="lc" type="number" name="level_cap" min="1" max="16" placeholder="none"></div>
+      <div class="field check"><label><input type="checkbox" name="deck_lock" value="1"> Deck lock</label><span class="hint">Players register with one valid deck and must play it.</span></div>
+    </div>
+
+    <div class="form-actions"><button class="btn">Create and open registration</button><a href="/tournaments">Cancel</a></div>
+  </form>
+  <% } %>
+</div>
+<%- include('partials/footer') %>
