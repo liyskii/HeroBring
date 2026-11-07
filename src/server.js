@@ -67,8 +67,8 @@ app.use((err, req, res, next) => {
 });
 
 if (require.main === module) {
-  app.listen(config.port, () => {
-    console.log(`HeroBring on http://localhost:${config.port}`);
+  app.listen(config.port, config.host, () => {
+    console.log(`HeroBring on http://${config.host}:${config.port}`);
   });
 }
 

@@ -79,3 +79,21 @@ dense tables with tabular numerals, rules instead of cards, one accent colour
 for actions, green/red only for rating changes, and dark mode from the system
 setting. All pages work without JavaScript; the script only adds conveniences
 (rating preview, deck counter).
+
+## Deploy to a VPS
+
+On a fresh Ubuntu 22.04/24.04 or Debian 12 server:
+
+```bash
+# from your computer
+scp herobring.zip root@YOUR_VPS_IP:/opt/
+ssh root@YOUR_VPS_IP
+# on the server
+apt-get install -y unzip && cd /opt && unzip herobring.zip -d herobring && cd herobring
+bash deploy/install-vps.sh                  # or: DOMAIN=example.com SEED=no bash deploy/install-vps.sh
+```
+
+The script installs Node.js 20, MySQL and nginx, creates a database user with a
+random password in `.env`, loads the schema (and demo data unless `SEED=no`),
+and runs the app as a systemd service behind nginx on port 80. Re-run it after
+updating the code; add `RESET_DB=yes` to recreate the database.
