@@ -5,8 +5,7 @@ $pid = (int)$me['player_id'];
 
 handle_post(function () use ($pid) {
     if (post('action') === 'delete') {
-        $n = q('DELETE FROM decks WHERE deck_id = ? AND player_id = ?', [(int)post('deck_id'), $pid])->rowCount();
-        return $n ? 'Deck deleted. Past matches keep their deck snapshot.' : null;
+        return delete_deck((int)post('deck_id'), $pid) ? 'Deck deleted. Past matches keep their deck snapshot.' : null;
     }
     $id = create_deck($pid, post('deck_name', ''), (int)post('hero_id'));
     flash('success', 'Deck created. Now add ' . DECK_SIZE . ' cards.');

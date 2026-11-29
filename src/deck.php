@@ -13,8 +13,7 @@ handle_post(function () use ($id, $pid) {
             add_card_to_deck($id, $pid, (int)post('card_id'));
             return null;
         case 'remove':
-            q('DELETE dc FROM deck_cards dc JOIN decks d ON d.deck_id = dc.deck_id
-               WHERE dc.deck_id = ? AND d.player_id = ? AND dc.card_id = ?', [$id, $pid, (int)post('card_id')]);
+            remove_card_from_deck($id, $pid, (int)post('card_id'));
             return null;
         case 'rename':
             q('UPDATE decks SET deck_name = ? WHERE deck_id = ? AND player_id = ?', [post('deck_name', ''), $id, $pid]);
