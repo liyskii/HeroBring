@@ -1,0 +1,26 @@
+body { background: #f4f5fb; }
+.hb-nav { background: linear-gradient(90deg, #2b1b4d, #4a2c7a); }
+.hb-nav .nav-link.active { font-weight: 600; text-decoration: underline; text-underline-offset: 6px; }
+.card { border: 0; box-shadow: 0 1px 4px rgba(30, 20, 60, .08); }
+.table { background: #fff; }
+.table th { white-space: nowrap; }
+.stat { font-size: 2rem; font-weight: 700; line-height: 1; }
+
+.rarity-common    { background: #8a8f98; }
+.rarity-rare      { background: #2f6fd6; }
+.rarity-epic      { background: #8b3fd1; }
+.rarity-legendary { background: #e0a100; color: #222; }
+
+.faction-fire    { background: #d9480f; }
+.faction-water   { background: #1c7ed6; }
+.faction-earth   { background: #5c940d; }
+.faction-shadow  { background: #495057; }
+.faction-neutral { background: #adb5bd; color: #222; }
+
+.game-card { border-radius: 10px; background: #fff; padding: .6rem .75rem; height: 100%; border-left: 5px solid #adb5bd; }
+.game-card.f-fire { border-color: #d9480f; } .game-card.f-water { border-color: #1c7ed6; }
+.game-card.f-earth { border-color: #5c940d; } .game-card.f-shadow { border-color: #495057; }
+.mana { display: inline-block; width: 1.8rem; height: 1.8rem; line-height: 1.8rem; border-radius: 50%;
+        background: #1c7ed6; color: #fff; text-align: center; font-weight: 700; }
+.bar { height: .5rem; background: #e9ecef; border-radius: 4px; overflow: hidden; }
+.bar > div { height: 100%; background: #6f42c1; }
