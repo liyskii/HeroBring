@@ -44,12 +44,36 @@ function create_deck(int $playerId, string $name, int $heroId): int
     return (int) db()->lastInsertId();
 }
 
+/**
+ * A deck that is registered for an unfinished tournament, or chosen for a
+ * match that has not been reported yet, must not change: the result is
+ * saved from this deck, so an incomplete deck would block the match.
+ * Returns the reason, or null when the deck may be edited.
+ */
+function deck_lock_reason(int $deckId): ?string
+{
+    $t = val("SELECT t.name FROM tournament_players tp JOIN tournaments t ON t.tournament_id = tp.tournament_id
+              WHERE tp.deck_id = ? AND t.status <> 'finished' LIMIT 1", [$deckId]);
+    if ($t) return "This deck is registered for the tournament \"$t\" and is locked until it ends.";
+    $m = val("SELECT m.match_id FROM match_participants mp JOIN matches m ON m.match_id = mp.match_id
+              WHERE mp.deck_id = ? AND m.status IN ('challenged','accepted','scheduled') LIMIT 1", [$deckId]);
+    if ($m) return "This deck is used in match #$m, which has no result yet. It is locked until the result is reported.";
+    return null;
+}
+
+function assert_deck_editable(int $deckId): void
+{
+    $reason = deck_lock_reason($deckId);
+    if ($reason) throw new RuleError($reason);
+}
+
 function add_card_to_deck(int $deckId, int $playerId, int $cardId): void
 {
     tx(function () use ($deckId, $playerId, $cardId) {
         $deck = one('SELECT d.*, h.faction FROM decks d JOIN heroes h ON h.hero_id = d.hero_id
                      WHERE d.deck_id = ? AND d.player_id = ? FOR UPDATE', [$deckId, $playerId]);
         if (!$deck) throw new RuleError('Deck not found.');
+        assert_deck_editable($deckId);
         $card = one('SELECT c.* FROM cards c JOIN player_cards pc ON pc.card_id = c.card_id
                      WHERE c.card_id = ? AND pc.player_id = ?', [$cardId, $playerId]);
         if (!$card)                 throw new RuleError('You do not own this card.');
@@ -62,6 +86,26 @@ function add_card_to_deck(int $deckId, int $playerId, int $cardId): void
         while (in_array($slot, $used)) $slot++;
         // PRIMARY KEY (deck_id, card_id) rejects a duplicate card
         q('INSERT INTO deck_cards (deck_id, card_id, slot_number) VALUES (?, ?, ?)', [$deckId, $cardId, $slot]);
+    });
+}
+
+function remove_card_from_deck(int $deckId, int $playerId, int $cardId): void
+{
+    tx(function () use ($deckId, $playerId, $cardId) {
+        if (!one('SELECT deck_id FROM decks WHERE deck_id = ? AND player_id = ? FOR UPDATE', [$deckId, $playerId]))
+            throw new RuleError('Deck not found.');
+        assert_deck_editable($deckId);
+        q('DELETE FROM deck_cards WHERE deck_id = ? AND card_id = ?', [$deckId, $cardId]);
+    });
+}
+
+function delete_deck(int $deckId, int $playerId): bool
+{
+    return tx(function () use ($deckId, $playerId) {
+        if (!one('SELECT deck_id FROM decks WHERE deck_id = ? AND player_id = ? FOR UPDATE', [$deckId, $playerId]))
+            return false;
+        assert_deck_editable($deckId);
+        return q('DELETE FROM decks WHERE deck_id = ?', [$deckId])->rowCount() > 0;
     });
 }
 
@@ -255,6 +299,21 @@ function resolve_dispute(int $matchId, string $decision): void
     });
 }
 
+/**
+ * Admin cancels a match that has no confirmed result yet (a no-show, a
+ * blocked pairing). Nothing is rated; the tournament can move on.
+ */
+function cancel_match(int $matchId): void
+{
+    tx(function () use ($matchId) {
+        $m = match_row($matchId, true);
+        if (!in_array($m['status'], ['challenged', 'accepted', 'scheduled', 'pending', 'disputed'], true))
+            throw new RuleError('Only a match without a confirmed result can be cancelled.');
+        q("UPDATE matches SET status = 'cancelled', winner_id = NULL WHERE match_id = ?", [$matchId]);
+        q('DELETE FROM match_deck_cards WHERE match_id = ?', [$matchId]);
+    });
+}
+
 /** Results pending longer than AUTO_CONFIRM_HOURS are confirmed automatically. */
 function auto_confirm(): int
 {
@@ -283,7 +342,8 @@ function register_for_tournament(int $tid, int $playerId, int $deckId): void
 /**
  * Generate the next round (Swiss system): players are sorted by points and
  * rating, neighbours are paired, rematches are avoided when possible.
- * With an odd number of players the last one gets a bye.
+ * With an odd number of players one player gets a bye (1 point): the
+ * lowest-ranked among those who have had the fewest byes.
  */
 function generate_round(int $tid, ?string $at = null): array
 {
@@ -294,7 +354,7 @@ function generate_round(int $tid, ?string $at = null): array
         $open = val("SELECT COUNT(*) FROM matches WHERE tournament_id = ? AND status NOT IN ('confirmed','cancelled')", [$tid]);
         if ($open) throw new RuleError("$open match(es) of the current round are not finished yet.");
 
-        $players = all('SELECT s.player_id, tp.deck_id, d.hero_id
+        $players = all('SELECT s.player_id, s.byes, tp.deck_id, d.hero_id
                         FROM v_tournament_standings s
                         JOIN tournament_players tp ON tp.tournament_id = s.tournament_id AND tp.player_id = s.player_id
                         JOIN decks d ON d.deck_id = tp.deck_id
@@ -308,6 +368,15 @@ function generate_round(int $tid, ?string $at = null): array
                       JOIN match_participants b ON b.match_id = m.match_id AND b.slot = 2
                       WHERE m.tournament_id = ?', [$tid]) as $r) {
             $played[$r['x'] . '-' . $r['y']] = $played[$r['y'] . '-' . $r['x']] = true;
+        }
+
+        // Odd number of players: the lowest-ranked player with the fewest byes
+        // sits out and gets 1 point (counted in v_tournament_standings).
+        if (count($players) % 2 === 1) {
+            $fewest = min(array_column($players, 'byes'));
+            for ($i = count($players) - 1; $i >= 0; $i--) {
+                if ($players[$i]['byes'] == $fewest) { array_splice($players, $i, 1); break; }
+            }
         }
 
         $round = $t['current_round'] + 1;

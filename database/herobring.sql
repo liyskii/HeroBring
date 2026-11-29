@@ -304,16 +304,22 @@ JOIN matches m ON m.match_id = mp.match_id AND m.status = 'confirmed'
 JOIN heroes h  ON h.hero_id = mp.hero_id
 GROUP BY h.hero_id, h.name, h.faction;
 
--- Tournament standings (1 point per confirmed win)
+-- Tournament standings: 1 point per confirmed win, 1 point per bye.
+-- A bye is not stored: every registered player is paired in every round
+-- except the one who sits out, so byes = rounds generated - rounds in
+-- which the player has a match (any status).
 CREATE VIEW v_tournament_standings AS
 SELECT tp.tournament_id, p.player_id, p.username, p.rating,
-       COALESCE(SUM(m.status = 'confirmed' AND m.winner_id = p.player_id), 0) AS points,
-       COALESCE(SUM(m.status = 'confirmed'), 0)                               AS played
+       COALESCE(SUM(m.status = 'confirmed' AND m.winner_id = p.player_id), 0)
+         + (t.current_round - COUNT(DISTINCT m.round_no))                     AS points,
+       COALESCE(SUM(m.status = 'confirmed'), 0)                               AS played,
+       t.current_round - COUNT(DISTINCT m.round_no)                           AS byes
 FROM tournament_players tp
+JOIN tournaments t ON t.tournament_id = tp.tournament_id
 JOIN players p ON p.player_id = tp.player_id
 LEFT JOIN match_participants mp ON mp.player_id = tp.player_id
 LEFT JOIN matches m ON m.match_id = mp.match_id AND m.tournament_id = tp.tournament_id
-GROUP BY tp.tournament_id, p.player_id, p.username, p.rating;
+GROUP BY tp.tournament_id, p.player_id, p.username, p.rating, t.current_round;
 
 -- Moderation: disputed matches waiting for an admin
 CREATE VIEW v_disputed_matches AS
