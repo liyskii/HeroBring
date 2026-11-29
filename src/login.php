@@ -19,12 +19,13 @@ page_header('Log in');
 <div class="row justify-content-center">
   <div class="col-md-5">
     <div class="card p-4">
+      <?= icon('swords-emblem', 'hb-login-crest') ?>
       <form method="post">
         <div class="mb-3"><label class="form-label">Username</label>
           <input name="username" class="form-control" required autofocus></div>
         <div class="mb-3"><label class="form-label">Password</label>
           <input name="password" type="password" class="form-control" required></div>
-        <button class="btn btn-primary w-100">Log in</button>
+        <button class="btn btn-primary w-100">Enter the realm</button>
       </form>
       <p class="mt-3 mb-0 text-center">No account? <a href="register.php">Register</a></p>
     </div>

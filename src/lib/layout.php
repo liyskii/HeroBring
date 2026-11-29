@@ -1,6 +1,27 @@
 <?php
 require_once __DIR__ . '/game.php';
 
+/** Inline SVG icon from assets/icons (game-icons.net, CC BY 3.0). */
+function icon(string $name, string $class = 'hb-icon'): string
+{
+    $file = __DIR__ . '/../assets/icons/' . basename($name) . '.svg';
+    if (!is_file($file)) return '';
+    return str_replace('<svg ', '<svg class="' . h($class) . '" aria-hidden="true" ', file_get_contents($file));
+}
+
+function ornament(): string
+{
+    return '<svg class="hb-ornament" viewBox="0 0 320 18" aria-hidden="true"><path d="M0 9H135M185 9H320" stroke="currentColor" stroke-width="2"/>'
+         . '<path d="M160 1l10 8-10 8-10-8z" fill="currentColor"/><path d="M138 9l7-5v10zM182 9l-7-5v10z" fill="currentColor"/></svg>';
+}
+
+const PAGE_ICONS = [
+    'index.php' => 'castle', 'cards.php' => 'card-pick', 'collection.php' => 'chest', 'decks.php' => 'tied-scroll',
+    'deck.php' => 'tied-scroll', 'matches.php' => 'sword-clash', 'match.php' => 'duel', 'tournaments.php' => 'knight-banner',
+    'tournament.php' => 'knight-banner', 'leaderboard.php' => 'laurels-trophy', 'stats.php' => 'scales', 'admin.php' => 'crown',
+    'login.php' => 'visored-helm', 'register.php' => 'quill-ink',
+];
+
 function page_header(string $title): void
 {
     $me = me();
@@ -31,8 +52,8 @@ function page_header(string $title): void
 </head>
 <body>
 <nav class="navbar navbar-expand-lg navbar-dark hb-nav mb-4">
-  <div class="container">
-    <a class="navbar-brand fw-bold" href="index.php">⚔ HeroBring</a>
+  <div class="container-fluid px-4">
+    <a class="navbar-brand" href="index.php"><?= icon('crossed-swords') ?> HeroBring</a>
     <?php if ($me): ?>
     <ul class="navbar-nav me-auto flex-wrap">
       <?php foreach ($nav as $file => $label): ?>
@@ -51,17 +72,18 @@ function page_header(string $title): void
     <?php endif ?>
   </div>
 </nav>
-<main class="container pb-5">
+<main class="container">
 <?php foreach ($_SESSION['flash'] ?? [] as [$type, $msg]): ?>
   <div class="alert alert-<?= h($type) ?> alert-dismissible"><?= h($msg) ?></div>
 <?php endforeach; unset($_SESSION['flash']); ?>
-<h2 class="mb-3"><?= h($title) ?></h2>
+<div class="hb-heading"><?= icon(PAGE_ICONS[$page] ?? 'heraldic-sun') ?><h2><?= h($title) ?></h2></div>
+<?= ornament() ?>
 <?php
 }
 
 function page_footer(): void
 {
-    echo "</main>\n<footer class=\"text-center text-muted small py-3\">HeroBring · ISE3235 Database Design · Team Merry DristMass</footer>\n</body>\n</html>";
+    echo "</main>\n<footer class=\"text-center small pb-4\">HeroBring · ISE3235 Database Design · Team Merry DristMass<br>Icons: <a href=\"https://game-icons.net\">game-icons.net</a> (CC BY 3.0)</footer>\n</body>\n</html>";
 }
 
 /** <select> of the player's decks; only valid decks are selectable. */

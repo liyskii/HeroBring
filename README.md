@@ -5,6 +5,7 @@
 - **Course:** ISE3235 Database Design, Inha University (Prof. Humayun Kabir)
 - **Team:** Merry DristMass: Li Vladislav, Yerassyl Murat, Pak Nikita, Li Andrey
 - **Stack:** MariaDB (InnoDB) + PHP 8 (PDO) via XAMPP, phpMyAdmin, Bootstrap 5
+- **Look:** medieval theme (Cinzel and Alegreya fonts, bundled locally), icons from [game-icons.net](https://game-icons.net) under CC BY 3.0
 
 ## Idea
 
