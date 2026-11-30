@@ -187,3 +187,7 @@ footer a { color: var(--hb-gold-light); }
 
 .hb-nav .nav-link { padding: .5rem .55rem !important; font-size: .84rem; white-space: nowrap; }
 .hb-nav .navbar-text, .hb-nav .btn { white-space: nowrap; }
+@media (max-width: 1400px) {
+    .hb-nav .nav-link { font-size: .76rem; padding: .5rem .4rem !important; letter-spacing: .5px; }
+    .hb-nav .navbar-brand { font-size: 1.35rem; }
+}
