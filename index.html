@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HeroBring · Online demo</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Cinzel+Decorative:wght@700&family=Alegreya:wght@400;700&display=swap">
+<style>
+/* VOICE: a game league's gatehouse. IDEA: the castle gate where you pick who enters.
+   PICTURE: two heraldic banners (player, admin). COLOUR: stone, parchment, gold, crimson.
+   TYPE: Cinzel Decorative title, Cinzel labels, Alegreya text. LAYOUT: centred crest, two cards, page list. */
+:root{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;background:#1a140e url(assets/img/stone.jpg) center/cover fixed;color:#e8dcc0;font:17px/1.5 Alegreya,Georgia,serif;display:flex;flex-direction:column;align-items:center;padding:clamp(28px,5vw,64px) 16px}
+.frame{width:min(1040px,100%);border:3px solid #8c6f35;outline:1px solid #c9a24a;outline-offset:-10px;border-radius:6px;background:rgba(18,13,8,.72);box-shadow:0 12px 60px rgba(0,0,0,.7);padding:clamp(24px,4vw,52px);text-align:center}
+.eyebrow{font:700 14px Cinzel,Georgia,serif;letter-spacing:4px;color:#e2be6a;text-transform:uppercase;margin:0}
+h1{font:700 clamp(48px,9vw,96px)/1.05 "Cinzel Decorative",Cinzel,Georgia,serif;color:#f3e2b3;margin:14px 0 6px}
+.orn{display:block;margin:8px auto 18px;width:320px;max-width:80%;height:18px;color:#c9a24a}
+.lead{max-width:640px;margin:0 auto 32px;color:#d9c9a3;font-size:19px}
+.roles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-bottom:34px}
+.role{display:flex;flex-direction:column;align-items:center;gap:10px;padding:28px 22px;border-radius:8px;text-decoration:none;color:#33261a;background:linear-gradient(180deg,#f6ecd4,#e6d3a8);border:3px solid #a07d3f;box-shadow:0 8px 28px rgba(0,0,0,.45);transition:transform .15s ease}
+.role:hover,.role:focus-visible{transform:translateY(-4px);outline:2px solid #e9cf8a;outline-offset:3px}
+.role svg{width:72px;height:72px;color:#7a2418}
+.role h2{font:700 24px Cinzel,Georgia,serif;color:#551509;margin:0}
+.role p{margin:0;font-size:16px;color:#5e4630}
+.go{margin-top:6px;font:700 14px Cinzel,Georgia,serif;letter-spacing:1px;color:#f6e3b0;background:linear-gradient(180deg,#8f2a1b,#5e180d);border:1px solid #c9a24a;border-radius:4px;padding:8px 18px}
+h3{font:700 16px Cinzel,Georgia,serif;letter-spacing:2px;color:#e2be6a;text-transform:uppercase;margin:0 0 12px}
+.pages{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 10px;margin:0 0 26px;padding:0;list-style:none}
+.pages a{display:inline-block;color:#f3e2b3;text-decoration:none;border:1px solid #8c6f35;border-radius:4px;padding:6px 12px;font-size:15px;background:rgba(201,162,74,.08)}
+.pages a:hover,.pages a:focus-visible{background:rgba(201,162,74,.25)}
+.note{font-size:14px;color:#b9a47c;margin:0}
+.note a{color:#e9cf8a}
+@media(max-width:600px){.roles{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.role{transition:none}}
+</style>
+</head>
+<body>
+<main class="frame">
+  <p class="eyebrow">ISE3235 Database Design · Team Merry DristMass</p>
+  <h1>HeroBring</h1>
+  <svg class="orn" viewBox="0 0 320 18" aria-hidden="true"><path d="M0 9H135M185 9H320" stroke="currentColor" stroke-width="2"/><path d="M160 1l10 8-10 8-10-8z" fill="currentColor"/></svg>
+  <p class="lead">A database for a card game league: card collections, decks, tournaments, match results and analytics. Choose who enters the realm.</p>
+
+  <div class="roles">
+    <a class="role" href="p-index.html">
+      <svg viewBox="0 0 512 512" aria-hidden="true"><path fill="currentColor" d="M256 32c-70 0-128 50-128 128v64c0 40 18 74 46 96l-14 128h192l-14-128c28-22 46-56 46-96v-64c0-78-58-128-128-128zm-80 160h160v32H176v-32zm-16 256l8-80h176l8 80H160z"/></svg>
+      <h2>Player · alice</h2>
+      <p>Rating, collection, decks, challenges, results to confirm.</p>
+      <span class="go">Enter as player</span>
+    </a>
+    <a class="role" href="a-admin.html">
+      <svg viewBox="0 0 512 512" aria-hidden="true"><path fill="currentColor" d="M64 160l96 80 96-144 96 144 96-80-32 224H96L64 160zm32 256h320v48H96v-48z"/></svg>
+      <h2>Administrator</h2>
+      <p>Disputes, suspicious players, cards, balance versions, tournaments.</p>
+      <span class="go">Enter as admin</span>
+    </a>
+  </div>
+
+  <h3>Jump to a page</h3>
+  <ul class="pages">
+    <li><a href="p-cards.html">Card catalog</a></li>
+    <li><a href="p-collection.html">Collection</a></li>
+    <li><a href="p-deck-id-1.html">Deck builder</a></li>
+    <li><a href="p-matches.html">Matches</a></li>
+    <li><a href="p-tournament-id-3.html">Winter League</a></li>
+    <li><a href="p-leaderboard.html">Leaderboard</a></li>
+    <li><a href="p-stats.html">Analytics</a></li>
+    <li><a href="a-admin-tab-balance.html">Balance versions</a></li>
+  </ul>
+
+  <p class="note">Online demo built from the running PHP + MariaDB application: every page is real output with the sample data. Buttons and filters work in the XAMPP version. Source: <a href="https://github.com/liyskii/HeroBring">github.com/liyskii/HeroBring</a> · icons: game-icons.net (CC BY 3.0)</p>
+</main>
+</body>
+</html>

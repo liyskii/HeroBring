@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analytics · HeroBring</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Cinzel+Decorative:wght@700&family=Alegreya:wght@400;700&display=swap"><link rel="stylesheet" href="assets/bs.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark hb-nav mb-4">
+  <div class="container-fluid px-4">
+    <a class="navbar-brand" href="p-index.html"><svg class="hb-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M19.75 14.438c59.538 112.29 142.51 202.35 232.28 292.718l3.626 3.75l.063-.062c21.827 21.93 44.04 43.923 66.405 66.25c-18.856 14.813-38.974 28.2-59.938 40.312l28.532 28.53l68.717-68.717c42.337 27.636 76.286 63.646 104.094 105.81l28.064-28.06c-42.47-27.493-79.74-60.206-106.03-103.876l68.936-68.938l-28.53-28.53c-11.115 21.853-24.413 42.015-39.47 60.593c-43.852-43.8-86.462-85.842-130.125-125.47c-.224-.203-.432-.422-.656-.625C183.624 122.75 108.515 63.91 19.75 14.437zm471.875 0c-83.038 46.28-154.122 100.78-221.97 161.156l22.814 21.562l56.81-56.812l13.22 13.187l-56.438 56.44l24.594 23.186c61.802-66.92 117.6-136.92 160.97-218.72zm-329.53 125.906l200.56 200.53a403 403 0 0 1-13.405 13.032L148.875 153.53zm-76.69 113.28l-28.5 28.532l68.907 68.906c-26.29 43.673-63.53 76.414-106 103.907l28.063 28.06c27.807-42.164 61.758-78.174 104.094-105.81l68.718 68.717l28.53-28.53c-20.962-12.113-41.08-25.5-59.937-40.313c17.865-17.83 35.61-35.433 53.157-52.97l-24.843-25.655l-55.47 55.467c-4.565-4.238-9.014-8.62-13.374-13.062l55.844-55.844l-24.53-25.374c-18.28 17.856-36.602 36.06-55.158 54.594c-15.068-18.587-28.38-38.758-39.5-60.625z"/></svg> HeroBring</a>
+        <ul class="navbar-nav me-auto flex-wrap">
+              <li class="nav-item"><a class="nav-link " href="p-index.html">
+          Home        </a></li>
+              <li class="nav-item"><a class="nav-link " href="p-cards.html">
+          Cards        </a></li>
+              <li class="nav-item"><a class="nav-link " href="p-collection.html">
+          Collection        </a></li>
+              <li class="nav-item"><a class="nav-link " href="p-decks.html">
+          Decks        </a></li>
+              <li class="nav-item"><a class="nav-link " href="p-matches.html">
+          Matches <span class="badge text-bg-warning">3</span>        </a></li>
+              <li class="nav-item"><a class="nav-link " href="p-tournaments.html">
+          Tournaments        </a></li>
+              <li class="nav-item"><a class="nav-link " href="p-leaderboard.html">
+          Leaderboard        </a></li>
+              <li class="nav-item"><a class="nav-link active" href="p-stats.html">
+          Analytics        </a></li>
+                </ul>
+    <span class="navbar-text text-light me-3">
+      alice · 1116    </span>
+    <a class="btn btn-sm btn-outline-light" href="index.html">Log out</a>
+      </div>
+</nav>
+<main class="container">
+<div class="hb-heading"><svg class="hb-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M254.47 53.094s-4.808 37.12-49.5 49.5c-44.695 12.38-129.282 0-129.282 0L61.343 115.78l8.187 9.157l-1.093 2.876l-51.843 137.312L16 266.72v1.717c0 18.897 8.253 34.243 20.344 44c12.09 9.758 27.563 14.31 42.937 14.313c15.376.003 30.878-4.556 42.97-14.313c12.092-9.756 20.344-25.094 20.344-44v-1.843l-.688-1.688L86.97 130.28c23.946-3.003 80.866-8.54 115.5 1.532c23.064 6.71 36.151 20.345 43.436 31.97L210.78 354.468l21.407 30.31c-17.75 7.75-32.593 24.84-37.562 51.345c-56.076 6.195-95.47 20.74-95.47 37.688h311.876c0-16.947-39.392-31.493-95.467-37.688c-4.91-26.6-19.57-44.112-37.188-51.906l21-29.75L264 162.28c7.457-11.275 20.388-24.045 42.47-30.468c34.955-10.167 92.615-4.42 116.155-1.437l-50.875 134.75l-.625 1.594v1.717c0 18.897 8.253 34.243 20.344 44c12.09 9.758 27.593 14.31 42.967 14.313c15.375.003 30.877-4.556 42.97-14.313c12.09-9.756 20.343-25.094 20.343-44v-1.843l-.688-1.688L441 127.562l-.938-2.28l8.782-8.438l-15.594-14.25s-84.556 12.38-129.25 0s-49.53-49.5-49.53-49.5M77.53 156.656l44.22 108.375H36.594L77.53 156.657zm355.158 0l44.218 108.375H391.72l40.967-108.374z"/></svg><h2>Analytics</h2></div>
+<svg class="hb-ornament" viewBox="0 0 320 18" aria-hidden="true"><path d="M0 9H135M185 9H320" stroke="currentColor" stroke-width="2"/><path d="M160 1l10 8-10 8-10-8z" fill="currentColor"/><path d="M138 9l7-5v10zM182 9l-7-5v10z" fill="currentColor"/></svg><form class="row g-2 mb-4">
+  <div class="col-md-2"><label class="small">From</label><input type="date" name="from" value="" class="form-control form-control-sm"></div>
+  <div class="col-md-2"><label class="small">To</label><input type="date" name="to" value="" class="form-control form-control-sm"></div>
+  <div class="col-md-3"><label class="small">Balance version</label><select name="version" class="form-select form-select-sm"><option value="">All versions</option>
+    <option value="1" >1.0</option><option value="2" >1.1</option><option value="3" >1.2</option></select></div>
+  <div class="col-md-2"><label class="small">Match type</label><select name="type" class="form-select form-select-sm">
+    <option value="">All</option><option >ranked</option><option >casual</option></select></div>
+  <div class="col-md-2 d-flex align-items-end"><button class="btn btn-sm btn-primary w-100">Apply</button></div>
+</form>
+
+<div class="row g-3 mb-4">
+  <div class="col-md-3"><div class="card p-3"><div class="text-muted small">Confirmed matches</div><div class="stat">52</div></div></div>
+  <div class="col-md-3"><div class="card p-3"><div class="text-muted small">Avg. deck cost (as played)</div><div class="stat">3.47</div></div></div>
+  <div class="col-md-6"><div class="card p-3"><div class="text-muted small mb-1">Card usage by faction</div>
+          <div class="d-flex align-items-center gap-2 small"><span style="width:60px">Neutral</span>
+        <div class="bar flex-grow-1"><div style="width:100%"></div></div><span>466</span></div>
+          <div class="d-flex align-items-center gap-2 small"><span style="width:60px">Fire</span>
+        <div class="bar flex-grow-1"><div style="width:30%"></div></div><span>140</span></div>
+          <div class="d-flex align-items-center gap-2 small"><span style="width:60px">Water</span>
+        <div class="bar flex-grow-1"><div style="width:23%"></div></div><span>106</span></div>
+          <div class="d-flex align-items-center gap-2 small"><span style="width:60px">Earth</span>
+        <div class="bar flex-grow-1"><div style="width:15%"></div></div><span>72</span></div>
+          <div class="d-flex align-items-center gap-2 small"><span style="width:60px">Shadow</span>
+        <div class="bar flex-grow-1"><div style="width:10%"></div></div><span>48</span></div>
+      </div></div>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-8">
+    <h5>Cards: usage and win rate</h5>
+    <table class="table table-sm align-middle">
+      <thead><tr><th>Card</th><th>Rarity</th><th>Faction</th><th>Played</th><th>Wins</th><th>Win rate</th><th>Avg. level</th></tr></thead>
+      <tbody>
+              <tr><td><b>Mercenary Captain</b></td><td><span class="badge rarity-common">Common</span></td><td><span class="badge faction-neutral">Neutral</span></td>
+          <td>104</td><td>52</td>
+          <td>50.0% </td><td>1.2</td></tr>
+              <tr><td><b>Iron Shield</b></td><td><span class="badge rarity-common">Common</span></td><td><span class="badge faction-neutral">Neutral</span></td>
+          <td>104</td><td>52</td>
+          <td>50.0% </td><td>1.3</td></tr>
+              <tr><td><b>Wandering Bard</b></td><td><span class="badge rarity-common">Common</span></td><td><span class="badge faction-neutral">Neutral</span></td>
+          <td>91</td><td>40</td>
+          <td>44.0% </td><td>1.8</td></tr>
+              <tr><td><b>Militia Recruit</b></td><td><span class="badge rarity-common">Common</span></td><td><span class="badge faction-neutral">Neutral</span></td>
+          <td>63</td><td>24</td>
+          <td>38.1% </td><td>1.5</td></tr>
+              <tr><td><b>Old Golem Prototype</b></td><td><span class="badge rarity-rare">Rare</span></td><td><span class="badge faction-neutral">Neutral</span></td>
+          <td>46</td><td>24</td>
+          <td>52.2% </td><td>1.3</td></tr>
+              <tr><td><b>Lava Hound</b></td><td><span class="badge rarity-common">Common</span></td><td><span class="badge faction-fire">Fire</span></td>
+          <td>34</td><td>21</td>
+          <td>61.8% </td><td>4.1</td></tr>
+              <tr><td><b>Fireball</b></td><td><span class="badge rarity-common">Common</span></td><td><span class="badge faction-fire">Fire</span></td>
+          <td>34</td><td>21</td>
+          <td>61.8% </td><td>2.4</td></tr>
+              <tr><td><b>Reef Guard</b></td><td><span class="badge rarity-common">Common</span></td><td><span class="badge faction-water">Water</span></td>
+          <td>32</td><td>13</td>
+          <td>40.6% </td><td>1.6</td></tr>
+              <tr><td><b>Coral Archer</b></td><td><span class="badge rarity-common">Common</span></td><td><span class="badge faction-water">Water</span></td>
+          <td>32</td><td>13</td>
+          <td>40.6% </td><td>2.0</td></tr>
+              <tr><td><b>Siege Catapult</b></td><td><span class="badge rarity-rare">Rare</span></td><td><span class="badge faction-neutral">Neutral</span></td>
+          <td>31</td><td>21</td>
+          <td>67.7% </td><td>1.4</td></tr>
+              <tr><td><b>Ember Totem</b></td><td><span class="badge rarity-epic">Epic</span></td><td><span class="badge faction-fire">Fire</span></td>
+          <td>25</td><td>17</td>
+          <td>68.0% </td><td>3.6</td></tr>
+              <tr><td><b>Inferno Drake</b></td><td><span class="badge rarity-legendary">Legendary</span></td><td><span class="badge faction-fire">Fire</span></td>
+          <td>25</td><td>17</td>
+          <td>68.0% </td><td>3.6</td></tr>
+              <tr><td><b>Tidal Wave</b></td><td><span class="badge rarity-common">Common</span></td><td><span class="badge faction-water">Water</span></td>
+          <td>22</td><td>6</td>
+          <td>27.3% </td><td>1.0</td></tr>
+              <tr><td><b>Oak Sentinel</b></td><td><span class="badge rarity-common">Common</span></td><td><span class="badge faction-earth">Earth</span></td>
+          <td>20</td><td>10</td>
+          <td>50.0% </td><td>2.6</td></tr>
+              <tr><td><b>Dragon Egg</b></td><td><span class="badge rarity-epic">Epic</span></td><td><span class="badge faction-neutral">Neutral</span></td>
+          <td>19</td><td>5</td>
+          <td>26.3% </td><td>1.3</td></tr>
+              <tr><td><b>Night Stalker</b></td><td><span class="badge rarity-common">Common</span></td><td><span class="badge faction-shadow">Shadow</span></td>
+          <td>18</td><td>8</td>
+          <td>44.4% </td><td>1.3</td></tr>
+              <tr><td><b>Phoenix Rider</b></td><td><span class="badge rarity-rare">Rare</span></td><td><span class="badge faction-fire">Fire</span></td>
+          <td>13</td><td>12</td>
+          <td>92.3% </td><td>6.0</td></tr>
+              <tr><td><b>Stone Golem</b></td><td><span class="badge rarity-rare">Rare</span></td><td><span class="badge faction-earth">Earth</span></td>
+          <td>12</td><td>9</td>
+          <td>75.0% </td><td>1.0</td></tr>
+              <tr><td><b>Ancient Grove</b></td><td><span class="badge rarity-epic">Epic</span></td><td><span class="badge faction-earth">Earth</span></td>
+          <td>12</td><td>9</td>
+          <td>75.0% </td><td>3.0</td></tr>
+              <tr><td><b>Titan of the Peaks</b></td><td><span class="badge rarity-legendary">Legendary</span></td><td><span class="badge faction-earth">Earth</span></td>
+          <td>12</td><td>9</td>
+          <td>75.0% </td><td>1.0</td></tr>
+              <tr><td><b>Shade Assassin</b></td><td><span class="badge rarity-rare">Rare</span></td><td><span class="badge faction-shadow">Shadow</span></td>
+          <td>12</td><td>4</td>
+          <td>33.3% </td><td>2.0</td></tr>
+              <tr><td><b>Void Reaper</b></td><td><span class="badge rarity-legendary">Legendary</span></td><td><span class="badge faction-shadow">Shadow</span></td>
+          <td>12</td><td>4</td>
+          <td>33.3% </td><td>2.0</td></tr>
+              <tr><td><b>Frozen Shrine</b></td><td><span class="badge rarity-epic">Epic</span></td><td><span class="badge faction-water">Water</span></td>
+          <td>10</td><td>7</td>
+          <td>70.0% </td><td>1.0</td></tr>
+              <tr><td><b>Leviathan</b></td><td><span class="badge rarity-legendary">Legendary</span></td><td><span class="badge faction-water">Water</span></td>
+          <td>10</td><td>7</td>
+          <td>70.0% </td><td>1.0</td></tr>
+              <tr><td><b>Flame Imp</b></td><td><span class="badge rarity-common">Common</span></td><td><span class="badge faction-fire">Fire</span></td>
+          <td>9</td><td>4</td>
+          <td>44.4% </td><td>3.0</td></tr>
+              <tr><td><b>Rockslide</b></td><td><span class="badge rarity-common">Common</span></td><td><span class="badge faction-earth">Earth</span></td>
+          <td>8</td><td>1</td>
+          <td>12.5% </td><td>1.0</td></tr>
+              <tr><td><b>Thorn Sprite</b></td><td><span class="badge rarity-common">Common</span></td><td><span class="badge faction-earth">Earth</span></td>
+          <td>8</td><td>1</td>
+          <td>12.5% </td><td>1.0</td></tr>
+              <tr><td><b>Healing Potion</b></td><td><span class="badge rarity-common">Common</span></td><td><span class="badge faction-neutral">Neutral</span></td>
+          <td>8</td><td>1</td>
+          <td>12.5% </td><td>1.0</td></tr>
+              <tr><td><b>Cursed Idol</b></td><td><span class="badge rarity-epic">Epic</span></td><td><span class="badge faction-shadow">Shadow</span></td>
+          <td>6</td><td>4</td>
+          <td>66.7% </td><td>1.0</td></tr>
+            </tbody>
+    </table>
+  </div>
+  <div class="col-lg-4">
+    <h5>Heroes</h5>
+    <table class="table table-sm">
+      <thead><tr><th>Hero</th><th>Played</th><th>Win rate</th></tr></thead>
+      <tbody>
+              <tr><td>Ignis the Pyrelord <span class="badge faction-fire">Fire</span></td><td>34</td><td>61.8%</td></tr>
+              <tr><td>Tidecaller Maren <span class="badge faction-water">Water</span></td><td>32</td><td>40.6%</td></tr>
+              <tr><td>Grovewarden Thorn <span class="badge faction-earth">Earth</span></td><td>20</td><td>50.0%</td></tr>
+              <tr><td>Nyx the Veiled <span class="badge faction-shadow">Shadow</span></td><td>18</td><td>44.4%</td></tr>
+            </tbody>
+    </table>
+  </div>
+</div>
+</main>
+<footer class="text-center small pb-4">HeroBring · ISE3235 Database Design · Team Merry DristMass<br>Icons: <a href="https://game-icons.net">game-icons.net</a> (CC BY 3.0)</footer>
+<div id="hb-ribbon">Online demo · <a href="index.html">switch role</a> · actions and filters work in the XAMPP version</div>
+<div id="hb-toast" role="status"></div>
+<style>#hb-ribbon{position:fixed;right:14px;bottom:14px;z-index:50;background:rgba(26,20,14,.92);color:#e9cf8a;border:1px solid #c9a24a;border-radius:6px;padding:6px 12px;font:700 12px Cinzel,Georgia,serif;letter-spacing:.5px}#hb-ribbon a{color:#f6e3b0}
+#hb-toast{position:fixed;left:50%;top:84px;transform:translateX(-50%);z-index:60;background:#f2e2b4;border:2px solid #b58b2c;color:#4a3517;border-radius:6px;padding:10px 18px;font:700 15px Alegreya,Georgia,serif;box-shadow:0 8px 24px rgba(0,0,0,.4);display:none;max-width:90vw;text-align:center}</style>
+<script>{const t=document.getElementById('hb-toast');let h;document.addEventListener('submit',e=>{e.preventDefault();t.textContent='This is the read-only online demo. Buttons and filters run on the live XAMPP version.';t.style.display='block';clearTimeout(h);h=setTimeout(()=>t.style.display='none',3200)},true)}</script>
+</body>
+</html>

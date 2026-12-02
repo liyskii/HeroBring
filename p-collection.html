@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My collection · HeroBring</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Cinzel+Decorative:wght@700&family=Alegreya:wght@400;700&display=swap"><link rel="stylesheet" href="assets/bs.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark hb-nav mb-4">
+  <div class="container-fluid px-4">
+    <a class="navbar-brand" href="p-index.html"><svg class="hb-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M19.75 14.438c59.538 112.29 142.51 202.35 232.28 292.718l3.626 3.75l.063-.062c21.827 21.93 44.04 43.923 66.405 66.25c-18.856 14.813-38.974 28.2-59.938 40.312l28.532 28.53l68.717-68.717c42.337 27.636 76.286 63.646 104.094 105.81l28.064-28.06c-42.47-27.493-79.74-60.206-106.03-103.876l68.936-68.938l-28.53-28.53c-11.115 21.853-24.413 42.015-39.47 60.593c-43.852-43.8-86.462-85.842-130.125-125.47c-.224-.203-.432-.422-.656-.625C183.624 122.75 108.515 63.91 19.75 14.437zm471.875 0c-83.038 46.28-154.122 100.78-221.97 161.156l22.814 21.562l56.81-56.812l13.22 13.187l-56.438 56.44l24.594 23.186c61.802-66.92 117.6-136.92 160.97-218.72zm-329.53 125.906l200.56 200.53a403 403 0 0 1-13.405 13.032L148.875 153.53zm-76.69 113.28l-28.5 28.532l68.907 68.906c-26.29 43.673-63.53 76.414-106 103.907l28.063 28.06c27.807-42.164 61.758-78.174 104.094-105.81l68.718 68.717l28.53-28.53c-20.962-12.113-41.08-25.5-59.937-40.313c17.865-17.83 35.61-35.433 53.157-52.97l-24.843-25.655l-55.47 55.467c-4.565-4.238-9.014-8.62-13.374-13.062l55.844-55.844l-24.53-25.374c-18.28 17.856-36.602 36.06-55.158 54.594c-15.068-18.587-28.38-38.758-39.5-60.625z"/></svg> HeroBring</a>
+        <ul class="navbar-nav me-auto flex-wrap">
+              <li class="nav-item"><a class="nav-link " href="p-index.html">
+          Home        </a></li>
+              <li class="nav-item"><a class="nav-link " href="p-cards.html">
+          Cards        </a></li>
+              <li class="nav-item"><a class="nav-link active" href="p-collection.html">
+          Collection        </a></li>
+              <li class="nav-item"><a class="nav-link " href="p-decks.html">
+          Decks        </a></li>
+              <li class="nav-item"><a class="nav-link " href="p-matches.html">
+          Matches <span class="badge text-bg-warning">3</span>        </a></li>
+              <li class="nav-item"><a class="nav-link " href="p-tournaments.html">
+          Tournaments        </a></li>
+              <li class="nav-item"><a class="nav-link " href="p-leaderboard.html">
+          Leaderboard        </a></li>
+              <li class="nav-item"><a class="nav-link " href="p-stats.html">
+          Analytics        </a></li>
+                </ul>
+    <span class="navbar-text text-light me-3">
+      alice · 1116    </span>
+    <a class="btn btn-sm btn-outline-light" href="index.html">Log out</a>
+      </div>
+</nav>
+<main class="container">
+<div class="hb-heading"><svg class="hb-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M58.553 89L42.27 211.8H79V89zM97 89v122.8h38V89zm56 0v122.8h56.666v-17.6h92.668v17.6H359V89zm224 0v122.8h38V89zm56 0v122.8h36.73L453.446 89zM227.666 212.2v105.2h56.668V212.2zM256 223.794a18.667 16.103 0 0 1 18.666 16.1a18.667 16.103 0 0 1-9.666 14.09v37.214h-18V254a18.667 16.103 0 0 1-9.666-14.106a18.667 16.103 0 0 1 18.666-16.1M41 229.8v127.915l19.334 18.23V229.8zm37.334 0v158h355.332v-158H302.334v105.6h-92.668V229.8zm373.332 0v146.145L471 357.715V229.8zM41 382.456V423h43.002L41 382.455zm430 0L427.998 423H471v-40.545zM92 405.8l18.24 17.2h291.52L420 405.8z"/></svg><h2>My collection</h2></div>
+<svg class="hb-ornament" viewBox="0 0 320 18" aria-hidden="true"><path d="M0 9H135M185 9H320" stroke="currentColor" stroke-width="2"/><path d="M160 1l10 8-10 8-10-8z" fill="currentColor"/><path d="M138 9l7-5v10zM182 9l-7-5v10z" fill="currentColor"/></svg><div class="d-flex align-items-center gap-3 mb-3">
+  <form method="post"><button class="btn btn-warning">🎁 Open a card pack (3 cards)</button></form>
+  <span class="text-muted small">New cards are unlocked; cards you already own gain +1 level. 3 active card(s) still missing.</span>
+</div>
+<table class="table table-sm align-middle">
+  <thead><tr><th>Card</th><th>Rarity</th><th>Faction</th><th>Type</th><th>Cost</th><th>ATK</th><th>HP</th><th>Level</th><th>In decks</th><th>Unlocked</th></tr></thead>
+  <tbody>
+      <tr class="">
+      <td><b>Flame Imp</b></td>
+      <td><span class="badge rarity-common">Common</span></td><td><span class="badge faction-fire">Fire</span></td><td>Troop</td>
+      <td><span class="mana">1</span></td><td>2</td><td>1</td>
+      <td>1</td><td>0</td><td class="small">2026-10-05</td>
+    </tr>
+      <tr class="">
+      <td><b>Ember Totem</b></td>
+      <td><span class="badge rarity-epic">Epic</span></td><td><span class="badge faction-fire">Fire</span></td><td>Artifact</td>
+      <td><span class="mana">3</span></td><td>0</td><td>6</td>
+      <td>6</td><td>1</td><td class="small">2026-10-05</td>
+    </tr>
+      <tr class="">
+      <td><b>Lava Hound</b></td>
+      <td><span class="badge rarity-common">Common</span></td><td><span class="badge faction-fire">Fire</span></td><td>Troop</td>
+      <td><span class="mana">3</span></td><td>3</td><td>3</td>
+      <td>6</td><td>1</td><td class="small">2026-10-05</td>
+    </tr>
+      <tr class="">
+      <td><b>Fireball</b></td>
+      <td><span class="badge rarity-common">Common</span></td><td><span class="badge faction-fire">Fire</span></td><td>Spell</td>
+      <td><span class="mana">4</span></td><td>5</td><td>0</td>
+      <td>4</td><td>1</td><td class="small">2026-10-05</td>
+    </tr>
+      <tr class="">
+      <td><b>Phoenix Rider</b></td>
+      <td><span class="badge rarity-rare">Rare</span></td><td><span class="badge faction-fire">Fire</span></td><td>Troop</td>
+      <td><span class="mana">5</span></td><td>4</td><td>5</td>
+      <td>6</td><td>1</td><td class="small">2026-10-05</td>
+    </tr>
+      <tr class="">
+      <td><b>Inferno Drake</b></td>
+      <td><span class="badge rarity-legendary">Legendary</span></td><td><span class="badge faction-fire">Fire</span></td><td>Troop</td>
+      <td><span class="mana">7</span></td><td>7</td><td>7</td>
+      <td>6</td><td>1</td><td class="small">2026-10-05</td>
+    </tr>
+      <tr class="">
+      <td><b>Reef Guard</b></td>
+      <td><span class="badge rarity-common">Common</span></td><td><span class="badge faction-water">Water</span></td><td>Troop</td>
+      <td><span class="mana">2</span></td><td>1</td><td>4</td>
+      <td>3</td><td>0</td><td class="small">2026-10-05</td>
+    </tr>
+      <tr class="">
+      <td><b>Coral Archer</b></td>
+      <td><span class="badge rarity-common">Common</span></td><td><span class="badge faction-water">Water</span></td><td>Troop</td>
+      <td><span class="mana">3</span></td><td>3</td><td>2</td>
+      <td>2</td><td>0</td><td class="small">2026-10-05</td>
+    </tr>
+      <tr class="">
+      <td><b>Frozen Shrine</b></td>
+      <td><span class="badge rarity-epic">Epic</span></td><td><span class="badge faction-water">Water</span></td><td>Artifact</td>
+      <td><span class="mana">4</span></td><td>0</td><td>7</td>
+      <td>2</td><td>0</td><td class="small">2026-10-05</td>
+    </tr>
+      <tr class="">
+      <td><b>Ice Mage</b></td>
+      <td><span class="badge rarity-rare">Rare</span></td><td><span class="badge faction-water">Water</span></td><td>Troop</td>
+      <td><span class="mana">4</span></td><td>4</td><td>5</td>
+      <td>2</td><td>0</td><td class="small">2026-10-05</td>
+    </tr>
+      <tr class="">
+      <td><b>Tidal Wave</b></td>
+      <td><span class="badge rarity-common">Common</span></td><td><span class="badge faction-water">Water</span></td><td>Spell</td>
+      <td><span class="mana">5</span></td><td>4</td><td>0</td>
+      <td>3</td><td>0</td><td class="small">2026-10-05</td>
+    </tr>
+      <tr class="">
+      <td><b>Leviathan</b></td>
+      <td><span class="badge rarity-legendary">Legendary</span></td><td><span class="badge faction-water">Water</span></td><td>Troop</td>
+      <td><span class="mana">8</span></td><td>8</td><td>10</td>
+      <td>3</td><td>0</td><td class="small">2026-10-05</td>
+    </tr>
+      <tr class="">
+      <td><b>Thorn Sprite</b></td>
+      <td><span class="badge rarity-common">Common</span></td><td><span class="badge faction-earth">Earth</span></td><td>Troop</td>
+      <td><span class="mana">1</span></td><td>1</td><td>2</td>
+      <td>2</td><td>0</td><td class="small">2026-10-05</td>
+    </tr>
+      <tr class="">
+      <td><b>Oak Sentinel</b></td>
+      <td><span class="badge rarity-common">Common</span></td><td><span class="badge faction-earth">Earth</span></td><td>Troop</td>
+      <td><span class="mana">3</span></td><td>3</td><td>5</td>
+      <td>2</td><td>0</td><td class="small">2026-10-05</td>
+    </tr>
+      <tr class="">
+      <td><b>Rockslide</b></td>
+      <td><span class="badge rarity-common">Common</span></td><td><span class="badge faction-earth">Earth</span></td><td>Spell</td>
+      <td><span class="mana">4</span></td><td>3</td><td>0</td>
+      <td>3</td><td>0</td><td class="small">2026-10-05</td>
+    </tr>
+      <tr class="">
+      <td><b>Stone Golem</b></td>
+      <td><span class="badge rarity-rare">Rare</span></td><td><span class="badge faction-earth">Earth</span></td><td>Troop</td>
+      <td><span class="mana">5</span></td><td>4</td><td>7</td>
+      <td>3</td><td>0</td><td class="small">2026-10-05</td>
+    </tr>
+      <tr class="">
+      <td><b>Ancient Grove</b></td>
+      <td><span class="badge rarity-epic">Epic</span></td><td><span class="badge faction-earth">Earth</span></td><td>Artifact</td>
+      <td><span class="mana">6</span></td><td>0</td><td>7</td>
+      <td>1</td><td>0</td><td class="small">2026-10-05</td>
+    </tr>
+      <tr class="">
+      <td><b>Grave Rat</b></td>
+      <td><span class="badge rarity-common">Common</span></td><td><span class="badge faction-shadow">Shadow</span></td><td>Troop</td>
+      <td><span class="mana">1</span></td><td>1</td><td>1</td>
+      <td>2</td><td>0</td><td class="small">2026-10-05</td>
+    </tr>
+      <tr class="">
+      <td><b>Night Stalker</b></td>
+      <td><span class="badge rarity-common">Common</span></td><td><span class="badge faction-shadow">Shadow</span></td><td>Troop</td>
+      <td><span class="mana">2</span></td><td>3</td><td>1</td>
+      <td>1</td><td>1</td><td class="small">2026-10-05</td>
+    </tr>
+      <tr class="">
+      <td><b>Soul Drain</b></td>
+      <td><span class="badge rarity-common">Common</span></td><td><span class="badge faction-shadow">Shadow</span></td><td>Spell</td>
+      <td><span class="mana">2</span></td><td>2</td><td>0</td>
+      <td>6</td><td>0</td><td class="small">2026-10-05</td>
+    </tr>
+      <tr class="">
+      <td><b>Cursed Idol</b></td>
+      <td><span class="badge rarity-epic">Epic</span></td><td><span class="badge faction-shadow">Shadow</span></td><td>Artifact</td>
+      <td><span class="mana">3</span></td><td>0</td><td>5</td>
+      <td>3</td><td>1</td><td class="small">2026-10-05</td>
+    </tr>
+      <tr class="">
+      <td><b>Shade Assassin</b></td>
+      <td><span class="badge rarity-rare">Rare</span></td><td><span class="badge faction-shadow">Shadow</span></td><td>Troop</td>
+      <td><span class="mana">4</span></td><td>6</td><td>3</td>
+      <td>3</td><td>1</td><td class="small">2026-10-05</td>
+    </tr>
+      <tr class="">
+      <td><b>Void Reaper</b></td>
+      <td><span class="badge rarity-legendary">Legendary</span></td><td><span class="badge faction-shadow">Shadow</span></td><td>Troop</td>
+      <td><span class="mana">7</span></td><td>8</td><td>6</td>
+      <td>1</td><td>1</td><td class="small">2026-10-05</td>
+    </tr>
+      <tr class="">
+      <td><b>Militia Recruit</b></td>
+      <td><span class="badge rarity-common">Common</span></td><td><span class="badge faction-neutral">Neutral</span></td><td>Troop</td>
+      <td><span class="mana">1</span></td><td>1</td><td>2</td>
+      <td>1</td><td>0</td><td class="small">2026-10-05</td>
+    </tr>
+      <tr class="">
+      <td><b>Healing Potion</b></td>
+      <td><span class="badge rarity-common">Common</span></td><td><span class="badge faction-neutral">Neutral</span></td><td>Spell</td>
+      <td><span class="mana">2</span></td><td>0</td><td>0</td>
+      <td>1</td><td>0</td><td class="small">2026-10-05</td>
+    </tr>
+      <tr class="">
+      <td><b>Iron Shield</b></td>
+      <td><span class="badge rarity-common">Common</span></td><td><span class="badge faction-neutral">Neutral</span></td><td>Artifact</td>
+      <td><span class="mana">2</span></td><td>0</td><td>4</td>
+      <td>3</td><td>2</td><td class="small">2026-10-05</td>
+    </tr>
+      <tr class="">
+      <td><b>Wandering Bard</b></td>
+      <td><span class="badge rarity-common">Common</span></td><td><span class="badge faction-neutral">Neutral</span></td><td>Troop</td>
+      <td><span class="mana">2</span></td><td>2</td><td>2</td>
+      <td>2</td><td>1</td><td class="small">2026-10-05</td>
+    </tr>
+      <tr class="">
+      <td><b>Mercenary Captain</b></td>
+      <td><span class="badge rarity-common">Common</span></td><td><span class="badge faction-neutral">Neutral</span></td><td>Troop</td>
+      <td><span class="mana">4</span></td><td>4</td><td>4</td>
+      <td>1</td><td>2</td><td class="small">2026-10-05</td>
+    </tr>
+      <tr class="">
+      <td><b>Siege Catapult</b></td>
+      <td><span class="badge rarity-rare">Rare</span></td><td><span class="badge faction-neutral">Neutral</span></td><td>Artifact</td>
+      <td><span class="mana">6</span></td><td>5</td><td>4</td>
+      <td>2</td><td>2</td><td class="small">2026-10-05</td>
+    </tr>
+    </tbody>
+</table>
+</main>
+<footer class="text-center small pb-4">HeroBring · ISE3235 Database Design · Team Merry DristMass<br>Icons: <a href="https://game-icons.net">game-icons.net</a> (CC BY 3.0)</footer>
+<div id="hb-ribbon">Online demo · <a href="index.html">switch role</a> · actions and filters work in the XAMPP version</div>
+<div id="hb-toast" role="status"></div>
+<style>#hb-ribbon{position:fixed;right:14px;bottom:14px;z-index:50;background:rgba(26,20,14,.92);color:#e9cf8a;border:1px solid #c9a24a;border-radius:6px;padding:6px 12px;font:700 12px Cinzel,Georgia,serif;letter-spacing:.5px}#hb-ribbon a{color:#f6e3b0}
+#hb-toast{position:fixed;left:50%;top:84px;transform:translateX(-50%);z-index:60;background:#f2e2b4;border:2px solid #b58b2c;color:#4a3517;border-radius:6px;padding:10px 18px;font:700 15px Alegreya,Georgia,serif;box-shadow:0 8px 24px rgba(0,0,0,.4);display:none;max-width:90vw;text-align:center}</style>
+<script>{const t=document.getElementById('hb-toast');let h;document.addEventListener('submit',e=>{e.preventDefault();t.textContent='This is the read-only online demo. Buttons and filters run on the live XAMPP version.';t.style.display='block';clearTimeout(h);h=setTimeout(()=>t.style.display='none',3200)},true)}</script>
+</body>
+</html>

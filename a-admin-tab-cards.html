@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Administration · HeroBring</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Cinzel+Decorative:wght@700&family=Alegreya:wght@400;700&display=swap"><link rel="stylesheet" href="assets/bs.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark hb-nav mb-4">
+  <div class="container-fluid px-4">
+    <a class="navbar-brand" href="a-admin.html"><svg class="hb-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M19.75 14.438c59.538 112.29 142.51 202.35 232.28 292.718l3.626 3.75l.063-.062c21.827 21.93 44.04 43.923 66.405 66.25c-18.856 14.813-38.974 28.2-59.938 40.312l28.532 28.53l68.717-68.717c42.337 27.636 76.286 63.646 104.094 105.81l28.064-28.06c-42.47-27.493-79.74-60.206-106.03-103.876l68.936-68.938l-28.53-28.53c-11.115 21.853-24.413 42.015-39.47 60.593c-43.852-43.8-86.462-85.842-130.125-125.47c-.224-.203-.432-.422-.656-.625C183.624 122.75 108.515 63.91 19.75 14.437zm471.875 0c-83.038 46.28-154.122 100.78-221.97 161.156l22.814 21.562l56.81-56.812l13.22 13.187l-56.438 56.44l24.594 23.186c61.802-66.92 117.6-136.92 160.97-218.72zm-329.53 125.906l200.56 200.53a403 403 0 0 1-13.405 13.032L148.875 153.53zm-76.69 113.28l-28.5 28.532l68.907 68.906c-26.29 43.673-63.53 76.414-106 103.907l28.063 28.06c27.807-42.164 61.758-78.174 104.094-105.81l68.718 68.717l28.53-28.53c-20.962-12.113-41.08-25.5-59.937-40.313c17.865-17.83 35.61-35.433 53.157-52.97l-24.843-25.655l-55.47 55.467c-4.565-4.238-9.014-8.62-13.374-13.062l55.844-55.844l-24.53-25.374c-18.28 17.856-36.602 36.06-55.158 54.594c-15.068-18.587-28.38-38.758-39.5-60.625z"/></svg> HeroBring</a>
+        <ul class="navbar-nav me-auto flex-wrap">
+              <li class="nav-item"><a class="nav-link " href="a-admin.html">
+          Home        </a></li>
+              <li class="nav-item"><a class="nav-link " href="a-cards.html">
+          Cards        </a></li>
+              <li class="nav-item"><a class="nav-link " href="a-collection.html">
+          Collection        </a></li>
+              <li class="nav-item"><a class="nav-link " href="a-decks.html">
+          Decks        </a></li>
+              <li class="nav-item"><a class="nav-link " href="a-matches.html">
+          Matches        </a></li>
+              <li class="nav-item"><a class="nav-link " href="a-tournaments.html">
+          Tournaments        </a></li>
+              <li class="nav-item"><a class="nav-link " href="a-leaderboard.html">
+          Leaderboard        </a></li>
+              <li class="nav-item"><a class="nav-link " href="a-stats.html">
+          Analytics        </a></li>
+                    <li class="nav-item"><a class="nav-link text-warning active" href="a-admin.html">Admin</a></li>
+          </ul>
+    <span class="navbar-text text-light me-3">
+      admin <span class="badge text-bg-warning">admin</span>    </span>
+    <a class="btn btn-sm btn-outline-light" href="index.html">Log out</a>
+      </div>
+</nav>
+<main class="container">
+<div class="hb-heading"><svg class="hb-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="m408.256 119.46l-37.7 52.165l19.57 44.426l34.8-37.214l-16.67-59.375zm86.074 12.513L384.44 249.498L334.01 135.02l-75.162 132.947l-86.948-131.78l-33.334 114.122L17.922 132.83l39.3 127.6c1.945-.348 3.94-.54 5.98-.54c18.812 0 34.26 15.452 34.26 34.262c0 13.823-8.346 25.822-20.235 31.22l5.337 17.33c12.425 25.466 71.863 45.152 176.582 47.206c110.805 2.174 178.12-17.54 189.854-47.207h-.002l4.357-20.26c-16.836-2.114-30.02-16.612-30.02-33.986c0-18.81 15.45-34.262 34.263-34.262c3.513 0 6.91.54 10.11 1.54l26.622-123.762zm-391.77 2.04l1.22 56.337l25.56 24.89l9.592-32.842l-36.37-48.386zm150.585 2.91l-24.483 51.36l28.955 43.885l24.922-44.08l-29.395-51.166zm204.453 135.962c-8.712 0-15.575 6.862-15.575 15.572s6.863 15.574 15.575 15.574s15.572-6.863 15.572-15.573s-6.86-15.572-15.572-15.572zM63.2 278.58c-8.71 0-15.573 6.864-15.573 15.574s6.862 15.573 15.574 15.573s15.573-6.862 15.573-15.573s-6.86-15.574-15.572-15.574zm130.33 17.842c18.812 0 34.26 15.45 34.26 34.262c0 18.81-15.448 34.26-34.26 34.26c-18.813 0-34.262-15.45-34.262-34.26s15.45-34.262 34.26-34.262zm131.234 0c18.812 0 34.26 15.45 34.26 34.262c0 18.81-15.448 34.26-34.26 34.26c-18.813 0-34.262-15.45-34.262-34.26s15.45-34.262 34.262-34.262m-131.235 18.69c-8.713 0-15.573 6.86-15.573 15.572c0 8.71 6.86 15.574 15.572 15.574c8.71 0 15.572-6.864 15.572-15.574s-6.86-15.573-15.573-15.573zm131.234 0c-8.712 0-15.573 6.86-15.573 15.572c0 8.71 6.862 15.574 15.574 15.574s15.574-6.864 15.574-15.574s-6.862-15.573-15.574-15.573z"/></svg><h2>Administration</h2></div>
+<svg class="hb-ornament" viewBox="0 0 320 18" aria-hidden="true"><path d="M0 9H135M185 9H320" stroke="currentColor" stroke-width="2"/><path d="M160 1l10 8-10 8-10-8z" fill="currentColor"/><path d="M138 9l7-5v10zM182 9l-7-5v10z" fill="currentColor"/></svg><div class="row g-3 mb-4">
+      <div class="col-md-2"><div class="card p-3"><div class="text-muted small">Players</div><div class="stat ">10</div></div></div>
+      <div class="col-md-2"><div class="card p-3"><div class="text-muted small">Active cards</div><div class="stat ">32</div></div></div>
+      <div class="col-md-2"><div class="card p-3"><div class="text-muted small">Confirmed matches</div><div class="stat ">52</div></div></div>
+      <div class="col-md-2"><div class="card p-3"><div class="text-muted small">Pending results</div><div class="stat ">2</div></div></div>
+      <div class="col-md-2"><div class="card p-3"><div class="text-muted small">Disputes</div><div class="stat text-danger">2</div></div></div>
+      <div class="col-md-2"><div class="card p-3"><div class="text-muted small">Balance version</div><div class="stat ">1.2</div></div></div>
+  </div>
+
+<ul class="nav nav-tabs mb-3">
+      <li class="nav-item"><a class="nav-link " href="a-admin-tab-moderation.html">Moderation</a></li>
+      <li class="nav-item"><a class="nav-link active" href="a-admin-tab-cards.html">Cards</a></li>
+      <li class="nav-item"><a class="nav-link " href="a-admin-tab-balance.html">Publish balance version</a></li>
+    <li class="nav-item"><a class="nav-link" href="a-tournaments.html">Tournaments →</a></li>
+</ul>
+
+  <div class="card p-3 mb-4">
+    <h5>Add card</h5>
+    <form method="post" class="row g-2">
+      <input type="hidden" name="action" value="add_card">
+      <div class="col-md-3"><input name="name" class="form-control form-control-sm" placeholder="Name" required maxlength="50"></div>
+      <div class="col-md-2"><select name="card_type" class="form-select form-select-sm"><option>Troop</option><option>Spell</option><option>Artifact</option></select></div>
+      <div class="col-md-2"><select name="rarity" class="form-select form-select-sm"><option>Common</option><option>Rare</option><option>Epic</option><option>Legendary</option></select></div>
+      <div class="col-md-2"><select name="faction" class="form-select form-select-sm"><option>Fire</option><option>Water</option><option>Earth</option><option>Shadow</option><option>Neutral</option></select></div>
+      <div class="col-md-1"><input name="mana_cost" type="number" class="form-control form-control-sm" placeholder="Cost" required></div>
+      <div class="col-md-1"><input name="attack_power" type="number" class="form-control form-control-sm" placeholder="ATK" value="0"></div>
+      <div class="col-md-1"><input name="health" type="number" class="form-control form-control-sm" placeholder="HP" value="0"></div>
+      <div class="col-12"><button class="btn btn-sm btn-primary">Add card</button> <span class="small text-muted">Cost must be 1–10 (CHECK constraint).</span></div>
+    </form>
+  </div>
+  <table class="table table-sm align-middle">
+    <thead><tr><th>Card</th><th>Rarity</th><th>Faction</th><th>Type</th><th>Cost</th><th>ATK/HP</th><th>Times played</th><th></th></tr></thead>
+    <tbody>
+          <tr class=""><td><b>Flame Imp</b></td><td><span class="badge rarity-common">Common</span></td><td><span class="badge faction-fire">Fire</span></td>
+        <td>Troop</td><td>1</td><td>2/1</td><td>11</td>
+        <td><form method="post"><input type="hidden" name="card_id" value="1">
+          <button name="action" value="archive" class="btn btn-sm btn-outline-secondary">Archive</button></form></td></tr>
+          <tr class=""><td><b>Ember Totem</b></td><td><span class="badge rarity-epic">Epic</span></td><td><span class="badge faction-fire">Fire</span></td>
+        <td>Artifact</td><td>3</td><td>0/6</td><td>26</td>
+        <td><form method="post"><input type="hidden" name="card_id" value="5">
+          <button name="action" value="archive" class="btn btn-sm btn-outline-secondary">Archive</button></form></td></tr>
+          <tr class=""><td><b>Lava Hound</b></td><td><span class="badge rarity-common">Common</span></td><td><span class="badge faction-fire">Fire</span></td>
+        <td>Troop</td><td>3</td><td>3/3</td><td>37</td>
+        <td><form method="post"><input type="hidden" name="card_id" value="2">
+          <button name="action" value="archive" class="btn btn-sm btn-outline-secondary">Archive</button></form></td></tr>
+          <tr class=""><td><b>Fireball</b></td><td><span class="badge rarity-common">Common</span></td><td><span class="badge faction-fire">Fire</span></td>
+        <td>Spell</td><td>4</td><td>5/0</td><td>37</td>
+        <td><form method="post"><input type="hidden" name="card_id" value="3">
+          <button name="action" value="archive" class="btn btn-sm btn-outline-secondary">Archive</button></form></td></tr>
+          <tr class=""><td><b>Phoenix Rider</b></td><td><span class="badge rarity-rare">Rare</span></td><td><span class="badge faction-fire">Fire</span></td>
+        <td>Troop</td><td>5</td><td>4/5</td><td>14</td>
+        <td><form method="post"><input type="hidden" name="card_id" value="4">
+          <button name="action" value="archive" class="btn btn-sm btn-outline-secondary">Archive</button></form></td></tr>
+          <tr class=""><td><b>Inferno Drake</b></td><td><span class="badge rarity-legendary">Legendary</span></td><td><span class="badge faction-fire">Fire</span></td>
+        <td>Troop</td><td>7</td><td>7/7</td><td>26</td>
+        <td><form method="post"><input type="hidden" name="card_id" value="6">
+          <button name="action" value="archive" class="btn btn-sm btn-outline-secondary">Archive</button></form></td></tr>
+          <tr class=""><td><b>Reef Guard</b></td><td><span class="badge rarity-common">Common</span></td><td><span class="badge faction-water">Water</span></td>
+        <td>Troop</td><td>2</td><td>1/4</td><td>33</td>
+        <td><form method="post"><input type="hidden" name="card_id" value="7">
+          <button name="action" value="archive" class="btn btn-sm btn-outline-secondary">Archive</button></form></td></tr>
+          <tr class=""><td><b>Coral Archer</b></td><td><span class="badge rarity-common">Common</span></td><td><span class="badge faction-water">Water</span></td>
+        <td>Troop</td><td>3</td><td>3/2</td><td>33</td>
+        <td><form method="post"><input type="hidden" name="card_id" value="9">
+          <button name="action" value="archive" class="btn btn-sm btn-outline-secondary">Archive</button></form></td></tr>
+          <tr class=""><td><b>Frozen Shrine</b></td><td><span class="badge rarity-epic">Epic</span></td><td><span class="badge faction-water">Water</span></td>
+        <td>Artifact</td><td>4</td><td>0/7</td><td>11</td>
+        <td><form method="post"><input type="hidden" name="card_id" value="11">
+          <button name="action" value="archive" class="btn btn-sm btn-outline-secondary">Archive</button></form></td></tr>
+          <tr class=""><td><b>Ice Mage</b></td><td><span class="badge rarity-rare">Rare</span></td><td><span class="badge faction-water">Water</span></td>
+        <td>Troop</td><td>4</td><td>4/5</td><td>0</td>
+        <td><form method="post"><input type="hidden" name="card_id" value="10">
+          <button name="action" value="archive" class="btn btn-sm btn-outline-secondary">Archive</button></form></td></tr>
+          <tr class=""><td><b>Tidal Wave</b></td><td><span class="badge rarity-common">Common</span></td><td><span class="badge faction-water">Water</span></td>
+        <td>Spell</td><td>5</td><td>4/0</td><td>22</td>
+        <td><form method="post"><input type="hidden" name="card_id" value="8">
+          <button name="action" value="archive" class="btn btn-sm btn-outline-secondary">Archive</button></form></td></tr>
+          <tr class=""><td><b>Leviathan</b></td><td><span class="badge rarity-legendary">Legendary</span></td><td><span class="badge faction-water">Water</span></td>
+        <td>Troop</td><td>8</td><td>8/10</td><td>11</td>
+        <td><form method="post"><input type="hidden" name="card_id" value="12">
+          <button name="action" value="archive" class="btn btn-sm btn-outline-secondary">Archive</button></form></td></tr>
+          <tr class=""><td><b>Thorn Sprite</b></td><td><span class="badge rarity-common">Common</span></td><td><span class="badge faction-earth">Earth</span></td>
+        <td>Troop</td><td>1</td><td>1/2</td><td>9</td>
+        <td><form method="post"><input type="hidden" name="card_id" value="15">
+          <button name="action" value="archive" class="btn btn-sm btn-outline-secondary">Archive</button></form></td></tr>
+          <tr class=""><td><b>Oak Sentinel</b></td><td><span class="badge rarity-common">Common</span></td><td><span class="badge faction-earth">Earth</span></td>
+        <td>Troop</td><td>3</td><td>3/5</td><td>22</td>
+        <td><form method="post"><input type="hidden" name="card_id" value="13">
+          <button name="action" value="archive" class="btn btn-sm btn-outline-secondary">Archive</button></form></td></tr>
+          <tr class=""><td><b>Rockslide</b></td><td><span class="badge rarity-common">Common</span></td><td><span class="badge faction-earth">Earth</span></td>
+        <td>Spell</td><td>4</td><td>3/0</td><td>9</td>
+        <td><form method="post"><input type="hidden" name="card_id" value="14">
+          <button name="action" value="archive" class="btn btn-sm btn-outline-secondary">Archive</button></form></td></tr>
+          <tr class=""><td><b>Stone Golem</b></td><td><span class="badge rarity-rare">Rare</span></td><td><span class="badge faction-earth">Earth</span></td>
+        <td>Troop</td><td>5</td><td>4/7</td><td>13</td>
+        <td><form method="post"><input type="hidden" name="card_id" value="16">
+          <button name="action" value="archive" class="btn btn-sm btn-outline-secondary">Archive</button></form></td></tr>
+          <tr class=""><td><b>Ancient Grove</b></td><td><span class="badge rarity-epic">Epic</span></td><td><span class="badge faction-earth">Earth</span></td>
+        <td>Artifact</td><td>6</td><td>0/7</td><td>13</td>
+        <td><form method="post"><input type="hidden" name="card_id" value="17">
+          <button name="action" value="archive" class="btn btn-sm btn-outline-secondary">Archive</button></form></td></tr>
+          <tr class=""><td><b>Titan of the Peaks</b></td><td><span class="badge rarity-legendary">Legendary</span></td><td><span class="badge faction-earth">Earth</span></td>
+        <td>Troop</td><td>9</td><td>7/10</td><td>13</td>
+        <td><form method="post"><input type="hidden" name="card_id" value="18">
+          <button name="action" value="archive" class="btn btn-sm btn-outline-secondary">Archive</button></form></td></tr>
+          <tr class=""><td><b>Grave Rat</b></td><td><span class="badge rarity-common">Common</span></td><td><span class="badge faction-shadow">Shadow</span></td>
+        <td>Troop</td><td>1</td><td>1/1</td><td>0</td>
+        <td><form method="post"><input type="hidden" name="card_id" value="21">
+          <button name="action" value="archive" class="btn btn-sm btn-outline-secondary">Archive</button></form></td></tr>
+          <tr class=""><td><b>Soul Drain</b></td><td><span class="badge rarity-common">Common</span></td><td><span class="badge faction-shadow">Shadow</span></td>
+        <td>Spell</td><td>2</td><td>2/0</td><td>0</td>
+        <td><form method="post"><input type="hidden" name="card_id" value="20">
+          <button name="action" value="archive" class="btn btn-sm btn-outline-secondary">Archive</button></form></td></tr>
+          <tr class=""><td><b>Night Stalker</b></td><td><span class="badge rarity-common">Common</span></td><td><span class="badge faction-shadow">Shadow</span></td>
+        <td>Troop</td><td>2</td><td>3/1</td><td>20</td>
+        <td><form method="post"><input type="hidden" name="card_id" value="19">
+          <button name="action" value="archive" class="btn btn-sm btn-outline-secondary">Archive</button></form></td></tr>
+          <tr class=""><td><b>Cursed Idol</b></td><td><span class="badge rarity-epic">Epic</span></td><td><span class="badge faction-shadow">Shadow</span></td>
+        <td>Artifact</td><td>3</td><td>0/5</td><td>7</td>
+        <td><form method="post"><input type="hidden" name="card_id" value="23">
+          <button name="action" value="archive" class="btn btn-sm btn-outline-secondary">Archive</button></form></td></tr>
+          <tr class=""><td><b>Shade Assassin</b></td><td><span class="badge rarity-rare">Rare</span></td><td><span class="badge faction-shadow">Shadow</span></td>
+        <td>Troop</td><td>4</td><td>6/3</td><td>13</td>
+        <td><form method="post"><input type="hidden" name="card_id" value="22">
+          <button name="action" value="archive" class="btn btn-sm btn-outline-secondary">Archive</button></form></td></tr>
+          <tr class=""><td><b>Void Reaper</b></td><td><span class="badge rarity-legendary">Legendary</span></td><td><span class="badge faction-shadow">Shadow</span></td>
+        <td>Troop</td><td>7</td><td>8/6</td><td>13</td>
+        <td><form method="post"><input type="hidden" name="card_id" value="24">
+          <button name="action" value="archive" class="btn btn-sm btn-outline-secondary">Archive</button></form></td></tr>
+          <tr class=""><td><b>Militia Recruit</b></td><td><span class="badge rarity-common">Common</span></td><td><span class="badge faction-neutral">Neutral</span></td>
+        <td>Troop</td><td>1</td><td>1/2</td><td>67</td>
+        <td><form method="post"><input type="hidden" name="card_id" value="25">
+          <button name="action" value="archive" class="btn btn-sm btn-outline-secondary">Archive</button></form></td></tr>
+          <tr class=""><td><b>Iron Shield</b></td><td><span class="badge rarity-common">Common</span></td><td><span class="badge faction-neutral">Neutral</span></td>
+        <td>Artifact</td><td>2</td><td>0/4</td><td>112</td>
+        <td><form method="post"><input type="hidden" name="card_id" value="28">
+          <button name="action" value="archive" class="btn btn-sm btn-outline-secondary">Archive</button></form></td></tr>
+          <tr class=""><td><b>Healing Potion</b></td><td><span class="badge rarity-common">Common</span></td><td><span class="badge faction-neutral">Neutral</span></td>
+        <td>Spell</td><td>2</td><td>0/0</td><td>9</td>
+        <td><form method="post"><input type="hidden" name="card_id" value="27">
+          <button name="action" value="archive" class="btn btn-sm btn-outline-secondary">Archive</button></form></td></tr>
+          <tr class=""><td><b>Wandering Bard</b></td><td><span class="badge rarity-common">Common</span></td><td><span class="badge faction-neutral">Neutral</span></td>
+        <td>Troop</td><td>2</td><td>2/2</td><td>98</td>
+        <td><form method="post"><input type="hidden" name="card_id" value="26">
+          <button name="action" value="archive" class="btn btn-sm btn-outline-secondary">Archive</button></form></td></tr>
+          <tr class=""><td><b>Mercenary Captain</b></td><td><span class="badge rarity-common">Common</span></td><td><span class="badge faction-neutral">Neutral</span></td>
+        <td>Troop</td><td>4</td><td>4/4</td><td>112</td>
+        <td><form method="post"><input type="hidden" name="card_id" value="29">
+          <button name="action" value="archive" class="btn btn-sm btn-outline-secondary">Archive</button></form></td></tr>
+          <tr class=""><td><b>Dragon Egg</b></td><td><span class="badge rarity-epic">Epic</span></td><td><span class="badge faction-neutral">Neutral</span></td>
+        <td>Artifact</td><td>5</td><td>0/3</td><td>20</td>
+        <td><form method="post"><input type="hidden" name="card_id" value="31">
+          <button name="action" value="archive" class="btn btn-sm btn-outline-secondary">Archive</button></form></td></tr>
+          <tr class=""><td><b>Old Golem Prototype</b></td><td><span class="badge rarity-rare">Rare</span></td><td><span class="badge faction-neutral">Neutral</span></td>
+        <td>Troop</td><td>6</td><td>5/6</td><td>51</td>
+        <td><form method="post"><input type="hidden" name="card_id" value="32">
+          <button name="action" value="archive" class="btn btn-sm btn-outline-secondary">Archive</button></form></td></tr>
+          <tr class=""><td><b>Siege Catapult</b></td><td><span class="badge rarity-rare">Rare</span></td><td><span class="badge faction-neutral">Neutral</span></td>
+        <td>Artifact</td><td>6</td><td>5/4</td><td>34</td>
+        <td><form method="post"><input type="hidden" name="card_id" value="30">
+          <button name="action" value="archive" class="btn btn-sm btn-outline-secondary">Archive</button></form></td></tr>
+        </tbody>
+  </table>
+
+</main>
+<footer class="text-center small pb-4">HeroBring · ISE3235 Database Design · Team Merry DristMass<br>Icons: <a href="https://game-icons.net">game-icons.net</a> (CC BY 3.0)</footer>
+<div id="hb-ribbon">Online demo · <a href="index.html">switch role</a> · actions and filters work in the XAMPP version</div>
+<div id="hb-toast" role="status"></div>
+<style>#hb-ribbon{position:fixed;right:14px;bottom:14px;z-index:50;background:rgba(26,20,14,.92);color:#e9cf8a;border:1px solid #c9a24a;border-radius:6px;padding:6px 12px;font:700 12px Cinzel,Georgia,serif;letter-spacing:.5px}#hb-ribbon a{color:#f6e3b0}
+#hb-toast{position:fixed;left:50%;top:84px;transform:translateX(-50%);z-index:60;background:#f2e2b4;border:2px solid #b58b2c;color:#4a3517;border-radius:6px;padding:10px 18px;font:700 15px Alegreya,Georgia,serif;box-shadow:0 8px 24px rgba(0,0,0,.4);display:none;max-width:90vw;text-align:center}</style>
+<script>{const t=document.getElementById('hb-toast');let h;document.addEventListener('submit',e=>{e.preventDefault();t.textContent='This is the read-only online demo. Buttons and filters run on the live XAMPP version.';t.style.display='block';clearTimeout(h);h=setTimeout(()=>t.style.display='none',3200)},true)}</script>
+</body>
+</html>

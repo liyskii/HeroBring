@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Card catalog · HeroBring</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Cinzel+Decorative:wght@700&family=Alegreya:wght@400;700&display=swap"><link rel="stylesheet" href="assets/bs.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark hb-nav mb-4">
+  <div class="container-fluid px-4">
+    <a class="navbar-brand" href="a-admin.html"><svg class="hb-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M19.75 14.438c59.538 112.29 142.51 202.35 232.28 292.718l3.626 3.75l.063-.062c21.827 21.93 44.04 43.923 66.405 66.25c-18.856 14.813-38.974 28.2-59.938 40.312l28.532 28.53l68.717-68.717c42.337 27.636 76.286 63.646 104.094 105.81l28.064-28.06c-42.47-27.493-79.74-60.206-106.03-103.876l68.936-68.938l-28.53-28.53c-11.115 21.853-24.413 42.015-39.47 60.593c-43.852-43.8-86.462-85.842-130.125-125.47c-.224-.203-.432-.422-.656-.625C183.624 122.75 108.515 63.91 19.75 14.437zm471.875 0c-83.038 46.28-154.122 100.78-221.97 161.156l22.814 21.562l56.81-56.812l13.22 13.187l-56.438 56.44l24.594 23.186c61.802-66.92 117.6-136.92 160.97-218.72zm-329.53 125.906l200.56 200.53a403 403 0 0 1-13.405 13.032L148.875 153.53zm-76.69 113.28l-28.5 28.532l68.907 68.906c-26.29 43.673-63.53 76.414-106 103.907l28.063 28.06c27.807-42.164 61.758-78.174 104.094-105.81l68.718 68.717l28.53-28.53c-20.962-12.113-41.08-25.5-59.937-40.313c17.865-17.83 35.61-35.433 53.157-52.97l-24.843-25.655l-55.47 55.467c-4.565-4.238-9.014-8.62-13.374-13.062l55.844-55.844l-24.53-25.374c-18.28 17.856-36.602 36.06-55.158 54.594c-15.068-18.587-28.38-38.758-39.5-60.625z"/></svg> HeroBring</a>
+        <ul class="navbar-nav me-auto flex-wrap">
+              <li class="nav-item"><a class="nav-link " href="a-admin.html">
+          Home        </a></li>
+              <li class="nav-item"><a class="nav-link active" href="a-cards.html">
+          Cards        </a></li>
+              <li class="nav-item"><a class="nav-link " href="a-collection.html">
+          Collection        </a></li>
+              <li class="nav-item"><a class="nav-link " href="a-decks.html">
+          Decks        </a></li>
+              <li class="nav-item"><a class="nav-link " href="a-matches.html">
+          Matches        </a></li>
+              <li class="nav-item"><a class="nav-link " href="a-tournaments.html">
+          Tournaments        </a></li>
+              <li class="nav-item"><a class="nav-link " href="a-leaderboard.html">
+          Leaderboard        </a></li>
+              <li class="nav-item"><a class="nav-link " href="a-stats.html">
+          Analytics        </a></li>
+                    <li class="nav-item"><a class="nav-link text-warning " href="a-admin.html">Admin</a></li>
+          </ul>
+    <span class="navbar-text text-light me-3">
+      admin <span class="badge text-bg-warning">admin</span>    </span>
+    <a class="btn btn-sm btn-outline-light" href="index.html">Log out</a>
+      </div>
+</nav>
+<main class="container">
+<div class="hb-heading"><svg class="hb-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="m331.088 488.95l-101.23-47.053c-6.698-3.122-9.62-11.094-6.503-17.815l71.63-154.11c3.117-6.71 11.1-9.624 17.804-6.508l101.23 47.066c6.71 3.115 9.62 11.088 6.51 17.797l-71.64 154.11c-3.12 6.714-11.098 9.618-17.802 6.514zM86.8 472.134L19.596 316.04c-2.927-6.797.218-14.686 7.004-17.607l33.275-14.328l41.578 156.25c3.99 14.937 19.32 23.84 34.267 19.864l33.14-8.823l-64.445 27.752c-6.798 2.92-14.687-.22-17.614-7.017zm28.774-35.535L71.87 272.362c-1.905-7.152 2.362-14.498 9.502-16.398l28.89-7.683l-3.475 25.864c-2.06 15.313 8.68 29.423 24.01 31.488l67.774 9.135l-27.586 92.934c-2.845 9.578-.313 19.486 5.83 26.472L131.968 446.1c-7.146 1.906-14.493-2.35-16.393-9.5zm92.055-4.043l-13.603-4.042c-7.1-2.112-11.14-9.565-9.034-16.664l48.364-162.92c2.112-7.1 9.577-11.14 16.658-9.04l41.667 12.38l.006-.006l.112.035l-.118-.03a27.8 27.8 0 0 0-9.937 11.547L210.1 417.944a27.96 27.96 0 0 0-2.47 14.61zm-4.846-131.957l-70.033-9.44c-7.328-.992-12.48-7.743-11.494-15.078l22.695-168.43c.987-7.33 7.75-12.48 15.06-11.496l110.65 14.912c7.322.99 12.48 7.748 11.488 15.07l-13.96 103.622l-13.02-3.866c-14.828-4.408-30.412 4.066-34.808 18.878l-16.576 55.828zm253.322-8.668l-7.253-15.94l37.418-16.98l7.23 15.95l-37.394 16.97zm-9.353-27.805l-32.792-72.222a93.5 93.5 0 0 0 32.026-14.41l32.726 72.133l-31.96 14.5zm-83.41-88.155c-41.006-16.174-61.152-62.585-44.977-103.603c16.18-40.993 62.603-61.15 103.603-44.977c41.01 16.18 61.15 62.604 44.982 103.62c-16.187 40.995-62.604 61.147-103.61 44.96zm86.378-51.78c12.434-31.488-3.038-67.135-34.55-79.563c-31.493-12.427-67.14 3.045-79.58 34.544c-12.427 31.5 3.05 67.16 34.557 79.58c31.5 12.43 67.146-3.043 79.574-34.56zm-30.106-16.96c1.96-22.547-12.634-42.758-33.676-48.653c3.86-.732 7.9-.956 12.014-.602c24.27 2.1 42.292 23.492 40.197 47.768c-2.078 23.94-22.914 41.79-46.766 40.274c15.366-6.48 26.702-21.03 28.23-38.787z"/></svg><h2>Card catalog</h2></div>
+<svg class="hb-ornament" viewBox="0 0 320 18" aria-hidden="true"><path d="M0 9H135M185 9H320" stroke="currentColor" stroke-width="2"/><path d="M160 1l10 8-10 8-10-8z" fill="currentColor"/><path d="M138 9l7-5v10zM182 9l-7-5v10z" fill="currentColor"/></svg><form class="row g-2 mb-3">
+  <div class="col-md-3"><input name="name" value="" class="form-control form-control-sm" placeholder="Search by name"></div>
+  <div class="col-md-2"><select name="rarity" class="form-select form-select-sm"><option value="">Rarity: any</option><option>Common</option><option>Rare</option><option>Epic</option><option>Legendary</option></select></div>
+  <div class="col-md-2"><select name="faction" class="form-select form-select-sm"><option value="">Faction: any</option><option>Fire</option><option>Water</option><option>Earth</option><option>Shadow</option><option>Neutral</option></select></div>
+  <div class="col-md-1"><select name="card_type" class="form-select form-select-sm"><option value="">Card type: any</option><option>Troop</option><option>Spell</option><option>Artifact</option></select></div>
+  <div class="col-md-1"><input name="cost" type="number" min="1" max="10" value="" class="form-control form-control-sm" placeholder="Cost"></div>
+  <div class="col-md-2"><select name="version" class="form-select form-select-sm">
+    <option value="3" selected>Version 1.2</option><option value="2" >Version 1.1</option><option value="1" >Version 1.0</option>  </select></div>
+  <div class="col-md-1"><button class="btn btn-sm btn-primary w-100">Filter</button></div>
+  <div class="col-12 small"><label><input type="checkbox" name="archived" value="1" > show archived cards</label></div>
+</form>
+
+<p class="text-muted small">32 card(s). Stats shown for the selected balance version.</p>
+<div class="row g-3">
+  <div class="col-md-3 col-sm-6">
+    <div class="game-card f-fire ">
+      <div class="d-flex justify-content-between align-items-start">
+        <b>Flame Imp</b><span class="mana">1</span>
+      </div>
+      <div class="my-1"><span class="badge rarity-common">Common</span> <span class="badge faction-fire">Fire</span> <span class="badge text-bg-light border">Troop</span></div>
+      <div class="small">⚔ 2 &nbsp; ❤ 1</div>
+      <div class="small text-muted">
+        Not in your collection              </div>
+    </div>
+  </div>
+  <div class="col-md-3 col-sm-6">
+    <div class="game-card f-shadow ">
+      <div class="d-flex justify-content-between align-items-start">
+        <b>Grave Rat</b><span class="mana">1</span>
+      </div>
+      <div class="my-1"><span class="badge rarity-common">Common</span> <span class="badge faction-shadow">Shadow</span> <span class="badge text-bg-light border">Troop</span></div>
+      <div class="small">⚔ 1 &nbsp; ❤ 1</div>
+      <div class="small text-muted">
+        Not in your collection              </div>
+    </div>
+  </div>
+  <div class="col-md-3 col-sm-6">
+    <div class="game-card f-neutral ">
+      <div class="d-flex justify-content-between align-items-start">
+        <b>Militia Recruit</b><span class="mana">1</span>
+      </div>
+      <div class="my-1"><span class="badge rarity-common">Common</span> <span class="badge faction-neutral">Neutral</span> <span class="badge text-bg-light border">Troop</span></div>
+      <div class="small">⚔ 1 &nbsp; ❤ 2</div>
+      <div class="small text-muted">
+        Not in your collection              </div>
+    </div>
+  </div>
+  <div class="col-md-3 col-sm-6">
+    <div class="game-card f-earth ">
+      <div class="d-flex justify-content-between align-items-start">
+        <b>Thorn Sprite</b><span class="mana">1</span>
+      </div>
+      <div class="my-1"><span class="badge rarity-common">Common</span> <span class="badge faction-earth">Earth</span> <span class="badge text-bg-light border">Troop</span></div>
+      <div class="small">⚔ 1 &nbsp; ❤ 2</div>
+      <div class="small text-muted">
+        Not in your collection              </div>
+    </div>
+  </div>
+  <div class="col-md-3 col-sm-6">
+    <div class="game-card f-neutral ">
+      <div class="d-flex justify-content-between align-items-start">
+        <b>Healing Potion</b><span class="mana">2</span>
+      </div>
+      <div class="my-1"><span class="badge rarity-common">Common</span> <span class="badge faction-neutral">Neutral</span> <span class="badge text-bg-light border">Spell</span></div>
+      <div class="small">⚔ 0 &nbsp; ❤ 0</div>
+      <div class="small text-muted">
+        Not in your collection              </div>
+    </div>
+  </div>
+  <div class="col-md-3 col-sm-6">
+    <div class="game-card f-neutral ">
+      <div class="d-flex justify-content-between align-items-start">
+        <b>Iron Shield</b><span class="mana">2</span>
+      </div>
+      <div class="my-1"><span class="badge rarity-common">Common</span> <span class="badge faction-neutral">Neutral</span> <span class="badge text-bg-light border">Artifact</span></div>
+      <div class="small">⚔ 0 &nbsp; ❤ 4</div>
+      <div class="small text-muted">
+        Not in your collection              </div>
+    </div>
+  </div>
+  <div class="col-md-3 col-sm-6">
+    <div class="game-card f-shadow ">
+      <div class="d-flex justify-content-between align-items-start">
+        <b>Night Stalker</b><span class="mana">2</span>
+      </div>
+      <div class="my-1"><span class="badge rarity-common">Common</span> <span class="badge faction-shadow">Shadow</span> <span class="badge text-bg-light border">Troop</span></div>
+      <div class="small">⚔ 3 &nbsp; ❤ 1</div>
+      <div class="small text-muted">
+        Not in your collection              </div>
+    </div>
+  </div>
+  <div class="col-md-3 col-sm-6">
+    <div class="game-card f-water ">
+      <div class="d-flex justify-content-between align-items-start">
+        <b>Reef Guard</b><span class="mana">2</span>
+      </div>
+      <div class="my-1"><span class="badge rarity-common">Common</span> <span class="badge faction-water">Water</span> <span class="badge text-bg-light border">Troop</span></div>
+      <div class="small">⚔ 1 &nbsp; ❤ 4</div>
+      <div class="small text-muted">
+        Not in your collection              </div>
+    </div>
+  </div>
+  <div class="col-md-3 col-sm-6">
+    <div class="game-card f-shadow ">
+      <div class="d-flex justify-content-between align-items-start">
+        <b>Soul Drain</b><span class="mana">2</span>
+      </div>
+      <div class="my-1"><span class="badge rarity-common">Common</span> <span class="badge faction-shadow">Shadow</span> <span class="badge text-bg-light border">Spell</span></div>
+      <div class="small">⚔ 2 &nbsp; ❤ 0</div>
+      <div class="small text-muted">
+        Not in your collection              </div>
+    </div>
+  </div>
+  <div class="col-md-3 col-sm-6">
+    <div class="game-card f-neutral ">
+      <div class="d-flex justify-content-between align-items-start">
+        <b>Wandering Bard</b><span class="mana">2</span>
+      </div>
+      <div class="my-1"><span class="badge rarity-common">Common</span> <span class="badge faction-neutral">Neutral</span> <span class="badge text-bg-light border">Troop</span></div>
+      <div class="small">⚔ 2 &nbsp; ❤ 2</div>
+      <div class="small text-muted">
+        Not in your collection              </div>
+    </div>
+  </div>
+  <div class="col-md-3 col-sm-6">
+    <div class="game-card f-water ">
+      <div class="d-flex justify-content-between align-items-start">
+        <b>Coral Archer</b><span class="mana">3</span>
+      </div>
+      <div class="my-1"><span class="badge rarity-common">Common</span> <span class="badge faction-water">Water</span> <span class="badge text-bg-light border">Troop</span></div>
+      <div class="small">⚔ 3 &nbsp; ❤ 2</div>
+      <div class="small text-muted">
+        Not in your collection              </div>
+    </div>
+  </div>
+  <div class="col-md-3 col-sm-6">
+    <div class="game-card f-shadow ">
+      <div class="d-flex justify-content-between align-items-start">
+        <b>Cursed Idol</b><span class="mana">3</span>
+      </div>
+      <div class="my-1"><span class="badge rarity-epic">Epic</span> <span class="badge faction-shadow">Shadow</span> <span class="badge text-bg-light border">Artifact</span></div>
+      <div class="small">⚔ 0 &nbsp; ❤ 5</div>
+      <div class="small text-muted">
+        Not in your collection              </div>
+    </div>
+  </div>
+  <div class="col-md-3 col-sm-6">
+    <div class="game-card f-fire ">
+      <div class="d-flex justify-content-between align-items-start">
+        <b>Ember Totem</b><span class="mana">3</span>
+      </div>
+      <div class="my-1"><span class="badge rarity-epic">Epic</span> <span class="badge faction-fire">Fire</span> <span class="badge text-bg-light border">Artifact</span></div>
+      <div class="small">⚔ 0 &nbsp; ❤ 6</div>
+      <div class="small text-muted">
+        Not in your collection              </div>
+    </div>
+  </div>
+  <div class="col-md-3 col-sm-6">
+    <div class="game-card f-fire ">
+      <div class="d-flex justify-content-between align-items-start">
+        <b>Lava Hound</b><span class="mana">3</span>
+      </div>
+      <div class="my-1"><span class="badge rarity-common">Common</span> <span class="badge faction-fire">Fire</span> <span class="badge text-bg-light border">Troop</span></div>
+      <div class="small">⚔ 3 &nbsp; ❤ 3</div>
+      <div class="small text-muted">
+        Not in your collection              </div>
+    </div>
+  </div>
+  <div class="col-md-3 col-sm-6">
+    <div class="game-card f-earth ">
+      <div class="d-flex justify-content-between align-items-start">
+        <b>Oak Sentinel</b><span class="mana">3</span>
+      </div>
+      <div class="my-1"><span class="badge rarity-common">Common</span> <span class="badge faction-earth">Earth</span> <span class="badge text-bg-light border">Troop</span></div>
+      <div class="small">⚔ 3 &nbsp; ❤ 5</div>
+      <div class="small text-muted">
+        Not in your collection              </div>
+    </div>
+  </div>
+  <div class="col-md-3 col-sm-6">
+    <div class="game-card f-fire ">
+      <div class="d-flex justify-content-between align-items-start">
+        <b>Fireball</b><span class="mana">4</span>
+      </div>
+      <div class="my-1"><span class="badge rarity-common">Common</span> <span class="badge faction-fire">Fire</span> <span class="badge text-bg-light border">Spell</span></div>
+      <div class="small">⚔ 5 &nbsp; ❤ 0</div>
+      <div class="small text-muted">
+        Not in your collection              </div>
+    </div>
+  </div>
+  <div class="col-md-3 col-sm-6">
+    <div class="game-card f-water ">
+      <div class="d-flex justify-content-between align-items-start">
+        <b>Frozen Shrine</b><span class="mana">4</span>
+      </div>
+      <div class="my-1"><span class="badge rarity-epic">Epic</span> <span class="badge faction-water">Water</span> <span class="badge text-bg-light border">Artifact</span></div>
+      <div class="small">⚔ 0 &nbsp; ❤ 7</div>
+      <div class="small text-muted">
+        Not in your collection              </div>
+    </div>
+  </div>
+  <div class="col-md-3 col-sm-6">
+    <div class="game-card f-water ">
+      <div class="d-flex justify-content-between align-items-start">
+        <b>Ice Mage</b><span class="mana">4</span>
+      </div>
+      <div class="my-1"><span class="badge rarity-rare">Rare</span> <span class="badge faction-water">Water</span> <span class="badge text-bg-light border">Troop</span></div>
+      <div class="small">⚔ 4 &nbsp; ❤ 5</div>
+      <div class="small text-muted">
+        Not in your collection              </div>
+    </div>
+  </div>
+  <div class="col-md-3 col-sm-6">
+    <div class="game-card f-neutral ">
+      <div class="d-flex justify-content-between align-items-start">
+        <b>Mercenary Captain</b><span class="mana">4</span>
+      </div>
+      <div class="my-1"><span class="badge rarity-common">Common</span> <span class="badge faction-neutral">Neutral</span> <span class="badge text-bg-light border">Troop</span></div>
+      <div class="small">⚔ 4 &nbsp; ❤ 4</div>
+      <div class="small text-muted">
+        Not in your collection              </div>
+    </div>
+  </div>
+  <div class="col-md-3 col-sm-6">
+    <div class="game-card f-earth ">
+      <div class="d-flex justify-content-between align-items-start">
+        <b>Rockslide</b><span class="mana">4</span>
+      </div>
+      <div class="my-1"><span class="badge rarity-common">Common</span> <span class="badge faction-earth">Earth</span> <span class="badge text-bg-light border">Spell</span></div>
+      <div class="small">⚔ 3 &nbsp; ❤ 0</div>
+      <div class="small text-muted">
+        Not in your collection              </div>
+    </div>
+  </div>
+  <div class="col-md-3 col-sm-6">
+    <div class="game-card f-shadow ">
+      <div class="d-flex justify-content-between align-items-start">
+        <b>Shade Assassin</b><span class="mana">4</span>
+      </div>
+      <div class="my-1"><span class="badge rarity-rare">Rare</span> <span class="badge faction-shadow">Shadow</span> <span class="badge text-bg-light border">Troop</span></div>
+      <div class="small">⚔ 6 &nbsp; ❤ 3</div>
+      <div class="small text-muted">
+        Not in your collection              </div>
+    </div>
+  </div>
+  <div class="col-md-3 col-sm-6">
+    <div class="game-card f-neutral ">
+      <div class="d-flex justify-content-between align-items-start">
+        <b>Dragon Egg</b><span class="mana">5</span>
+      </div>
+      <div class="my-1"><span class="badge rarity-epic">Epic</span> <span class="badge faction-neutral">Neutral</span> <span class="badge text-bg-light border">Artifact</span></div>
+      <div class="small">⚔ 0 &nbsp; ❤ 3</div>
+      <div class="small text-muted">
+        Not in your collection              </div>
+    </div>
+  </div>
+  <div class="col-md-3 col-sm-6">
+    <div class="game-card f-fire ">
+      <div class="d-flex justify-content-between align-items-start">
+        <b>Phoenix Rider</b><span class="mana">5</span>
+      </div>
+      <div class="my-1"><span class="badge rarity-rare">Rare</span> <span class="badge faction-fire">Fire</span> <span class="badge text-bg-light border">Troop</span></div>
+      <div class="small">⚔ 4 &nbsp; ❤ 5</div>
+      <div class="small text-muted">
+        Not in your collection              </div>
+    </div>
+  </div>
+  <div class="col-md-3 col-sm-6">
+    <div class="game-card f-earth ">
+      <div class="d-flex justify-content-between align-items-start">
+        <b>Stone Golem</b><span class="mana">5</span>
+      </div>
+      <div class="my-1"><span class="badge rarity-rare">Rare</span> <span class="badge faction-earth">Earth</span> <span class="badge text-bg-light border">Troop</span></div>
+      <div class="small">⚔ 4 &nbsp; ❤ 7</div>
+      <div class="small text-muted">
+        Not in your collection              </div>
+    </div>
+  </div>
+  <div class="col-md-3 col-sm-6">
+    <div class="game-card f-water ">
+      <div class="d-flex justify-content-between align-items-start">
+        <b>Tidal Wave</b><span class="mana">5</span>
+      </div>
+      <div class="my-1"><span class="badge rarity-common">Common</span> <span class="badge faction-water">Water</span> <span class="badge text-bg-light border">Spell</span></div>
+      <div class="small">⚔ 4 &nbsp; ❤ 0</div>
+      <div class="small text-muted">
+        Not in your collection              </div>
+    </div>
+  </div>
+  <div class="col-md-3 col-sm-6">
+    <div class="game-card f-earth ">
+      <div class="d-flex justify-content-between align-items-start">
+        <b>Ancient Grove</b><span class="mana">6</span>
+      </div>
+      <div class="my-1"><span class="badge rarity-epic">Epic</span> <span class="badge faction-earth">Earth</span> <span class="badge text-bg-light border">Artifact</span></div>
+      <div class="small">⚔ 0 &nbsp; ❤ 7</div>
+      <div class="small text-muted">
+        Not in your collection              </div>
+    </div>
+  </div>
+  <div class="col-md-3 col-sm-6">
+    <div class="game-card f-neutral ">
+      <div class="d-flex justify-content-between align-items-start">
+        <b>Old Golem Prototype</b><span class="mana">6</span>
+      </div>
+      <div class="my-1"><span class="badge rarity-rare">Rare</span> <span class="badge faction-neutral">Neutral</span> <span class="badge text-bg-light border">Troop</span></div>
+      <div class="small">⚔ 5 &nbsp; ❤ 6</div>
+      <div class="small text-muted">
+        Not in your collection              </div>
+    </div>
+  </div>
+  <div class="col-md-3 col-sm-6">
+    <div class="game-card f-neutral ">
+      <div class="d-flex justify-content-between align-items-start">
+        <b>Siege Catapult</b><span class="mana">6</span>
+      </div>
+      <div class="my-1"><span class="badge rarity-rare">Rare</span> <span class="badge faction-neutral">Neutral</span> <span class="badge text-bg-light border">Artifact</span></div>
+      <div class="small">⚔ 5 &nbsp; ❤ 4</div>
+      <div class="small text-muted">
+        Not in your collection              </div>
+    </div>
+  </div>
+  <div class="col-md-3 col-sm-6">
+    <div class="game-card f-fire ">
+      <div class="d-flex justify-content-between align-items-start">
+        <b>Inferno Drake</b><span class="mana">7</span>
+      </div>
+      <div class="my-1"><span class="badge rarity-legendary">Legendary</span> <span class="badge faction-fire">Fire</span> <span class="badge text-bg-light border">Troop</span></div>
+      <div class="small">⚔ 7 &nbsp; ❤ 7</div>
+      <div class="small text-muted">
+        Not in your collection              </div>
+    </div>
+  </div>
+  <div class="col-md-3 col-sm-6">
+    <div class="game-card f-shadow ">
+      <div class="d-flex justify-content-between align-items-start">
+        <b>Void Reaper</b><span class="mana">7</span>
+      </div>
+      <div class="my-1"><span class="badge rarity-legendary">Legendary</span> <span class="badge faction-shadow">Shadow</span> <span class="badge text-bg-light border">Troop</span></div>
+      <div class="small">⚔ 8 &nbsp; ❤ 6</div>
+      <div class="small text-muted">
+        Not in your collection              </div>
+    </div>
+  </div>
+  <div class="col-md-3 col-sm-6">
+    <div class="game-card f-water ">
+      <div class="d-flex justify-content-between align-items-start">
+        <b>Leviathan</b><span class="mana">8</span>
+      </div>
+      <div class="my-1"><span class="badge rarity-legendary">Legendary</span> <span class="badge faction-water">Water</span> <span class="badge text-bg-light border">Troop</span></div>
+      <div class="small">⚔ 8 &nbsp; ❤ 10</div>
+      <div class="small text-muted">
+        Not in your collection              </div>
+    </div>
+  </div>
+  <div class="col-md-3 col-sm-6">
+    <div class="game-card f-earth ">
+      <div class="d-flex justify-content-between align-items-start">
+        <b>Titan of the Peaks</b><span class="mana">9</span>
+      </div>
+      <div class="my-1"><span class="badge rarity-legendary">Legendary</span> <span class="badge faction-earth">Earth</span> <span class="badge text-bg-light border">Troop</span></div>
+      <div class="small">⚔ 7 &nbsp; ❤ 10</div>
+      <div class="small text-muted">
+        Not in your collection              </div>
+    </div>
+  </div>
+</div>
+</main>
+<footer class="text-center small pb-4">HeroBring · ISE3235 Database Design · Team Merry DristMass<br>Icons: <a href="https://game-icons.net">game-icons.net</a> (CC BY 3.0)</footer>
+<div id="hb-ribbon">Online demo · <a href="index.html">switch role</a> · actions and filters work in the XAMPP version</div>
+<div id="hb-toast" role="status"></div>
+<style>#hb-ribbon{position:fixed;right:14px;bottom:14px;z-index:50;background:rgba(26,20,14,.92);color:#e9cf8a;border:1px solid #c9a24a;border-radius:6px;padding:6px 12px;font:700 12px Cinzel,Georgia,serif;letter-spacing:.5px}#hb-ribbon a{color:#f6e3b0}
+#hb-toast{position:fixed;left:50%;top:84px;transform:translateX(-50%);z-index:60;background:#f2e2b4;border:2px solid #b58b2c;color:#4a3517;border-radius:6px;padding:10px 18px;font:700 15px Alegreya,Georgia,serif;box-shadow:0 8px 24px rgba(0,0,0,.4);display:none;max-width:90vw;text-align:center}</style>
+<script>{const t=document.getElementById('hb-toast');let h;document.addEventListener('submit',e=>{e.preventDefault();t.textContent='This is the read-only online demo. Buttons and filters run on the live XAMPP version.';t.style.display='block';clearTimeout(h);h=setTimeout(()=>t.style.display='none',3200)},true)}</script>
+</body>
+</html>
